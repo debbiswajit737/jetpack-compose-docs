@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Button() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar Load -->
+<div id="menu"></div>
+
+<!-- Main Content -->
+<div class="content">
+
+<h1>🔘 Button() Component</h1>
+
+<p>Button() ব্যবহার করা হয় user interaction (click event) handle করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Button(onClick = {}) {
+    Text("Click Me")
+}
+</pre>
+
+<hr>
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun Button(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    shape: Shape = ButtonDefaults.shape,
+    colors: ButtonColors = ButtonDefaults.buttonColors(),
+    elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
+    border: BorderStroke? = null,
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable RowScope.() -> Unit
+)
+</pre>
+
+<hr>
+
+<h2>🧩 Properties Details</h2>
+
+<!-- onClick -->
+<h3>1. onClick</h3>
+<p>👉 Button click হলে কি হবে</p>
+
+<pre>
+Button(onClick = {
+    println("Clicked")
+}) {
+    Text("Click")
+}
+</pre>
+
+<!-- modifier -->
+<h3>2. modifier</h3>
+<p>👉 UI design control (padding, size)</p>
+
+<pre>
+Button(
+    onClick = {},
+    modifier = Modifier.padding(16.dp)
+) {
+    Text("Login")
+}
+</pre>
+
+<!-- enabled -->
+<h3>3. enabled</h3>
+<p>👉 Button enable/disable</p>
+
+<pre>
+Button(
+    onClick = {},
+    enabled = false
+) {
+    Text("Disabled")
+}
+</pre>
+
+<!-- shape -->
+<h3>4. shape</h3>
+<p>👉 Button shape change</p>
+
+<pre>
+Button(
+    onClick = {},
+    shape = RoundedCornerShape(10.dp)
+) {
+    Text("Rounded")
+}
+</pre>
+
+<!-- colors -->
+<h3>5. colors</h3>
+<p>👉 Background + text color control</p>
+
+<pre>
+Button(
+    onClick = {},
+    colors = ButtonDefaults.buttonColors(
+        containerColor = Color.Blue,
+        contentColor = Color.White
+    )
+) {
+    Text("Styled")
+}
+</pre>
+
+<!-- elevation -->
+<h3>6. elevation</h3>
+<p>👉 Shadow effect</p>
+
+<pre>
+Button(
+    onClick = {},
+    elevation = ButtonDefaults.buttonElevation(6.dp)
+) {
+    Text("Shadow")
+}
+</pre>
+
+<!-- border -->
+<h3>7. border</h3>
+<p>👉 Border add করা</p>
+
+<pre>
+Button(
+    onClick = {},
+    border = BorderStroke(1.dp, Color.Black)
+) {
+    Text("Border")
+}
+</pre>
+
+<!-- padding -->
+<h3>8. contentPadding</h3>
+<p>👉 Button এর ভিতরের padding</p>
+
+<pre>
+Button(
+    onClick = {},
+    contentPadding = PaddingValues(16.dp)
+) {
+    Text("Padding")
+}
+</pre>
+
+<!-- interaction -->
+<h3>9. interactionSource</h3>
+<p>👉 Click/press state detect করতে use হয়</p>
+
+<pre>
+val interaction = remember { MutableInteractionSource() }
+
+Button(
+    onClick = {},
+    interactionSource = interaction
+) {
+    Text("Track Interaction")
+}
+</pre>
+
+<!-- content -->
+<h3>10. content</h3>
+<p>👉 Button এর ভিতরে UI define করা হয়</p>
+
+<pre>
+Button(onClick = {}) {
+    Row {
+        Icon(Icons.Default.Add, contentDescription = "")
+        Text("Add")
+    }
+}
+</pre>
+
+<hr>
+
+<h2>🎯 Full Example (Real UI)</h2>
+
+<pre>
+@Composable
+fun LoginButton() {
+    Button(
+        onClick = { println("Login") },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color.Blue
+        )
+    ) {
+        Text("Login", color = Color.White)
+    }
+}
+</pre>
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Modifier ঠিকভাবে use করো</li>
+<li>colors দিয়ে theme match করো</li>
+<li>Button ভিতরে multiple UI use করা যায়</li>
+<li>Reusable component বানাও</li>
+</ul>
+
+</div>
+
+<!-- Load Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

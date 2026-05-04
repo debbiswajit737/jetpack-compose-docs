@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Slider() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🎚️ Slider() Component</h1>
+
+<p>Slider() ব্যবহার করা হয় value select করার জন্য (range এর মধ্যে)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+var value by remember { mutableStateOf(0f) }
+
+Slider(
+    value = value,
+    onValueChange = { value = it }
+)
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+@Composable
+fun Slider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
+    steps: Int = 0,
+    colors: SliderColors = SliderDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- value -->
+<h3>1. value</h3>
+<p>👉 Current slider value</p>
+
+<pre>
+value = 0.5f
+</pre>
+
+---
+
+<!-- onValueChange -->
+<h3>2. onValueChange</h3>
+<p>👉 Value change হলে update হয়</p>
+
+<pre>
+onValueChange = { value = it }
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size control</p>
+
+<pre>
+modifier = Modifier.fillMaxWidth()
+</pre>
+
+---
+
+<!-- enabled -->
+<h3>4. enabled</h3>
+<p>👉 Enable / disable control</p>
+
+<pre>
+enabled = false
+</pre>
+
+---
+
+<!-- valueRange -->
+<h3>5. valueRange</h3>
+<p>👉 Range সেট করা</p>
+
+<pre>
+valueRange = 0f..100f
+</pre>
+
+---
+
+<!-- steps -->
+<h3>6. steps</h3>
+<p>👉 Step-wise value select</p>
+
+<pre>
+steps = 4
+</pre>
+
+---
+
+<!-- colors -->
+<h3>7. colors</h3>
+<p>👉 Slider color change</p>
+
+<pre>
+Slider(
+    value = value,
+    onValueChange = {},
+    colors = SliderDefaults.colors(
+        thumbColor = Color.Red,
+        activeTrackColor = Color.Blue
+    )
+)
+</pre>
+
+---
+
+<!-- interaction -->
+<h3>8. interactionSource</h3>
+<p>👉 Interaction track</p>
+
+<pre>
+val interaction = remember { MutableInteractionSource() }
+
+Slider(
+    value = value,
+    onValueChange = {},
+    interactionSource = interaction
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Range Example</h2>
+
+<pre>
+Slider(
+    value = value,
+    onValueChange = { value = it },
+    valueRange = 0f..100f
+)
+</pre>
+
+---
+
+<h2>🎯 Steps Example</h2>
+
+<pre>
+Slider(
+    value = value,
+    onValueChange = { value = it },
+    steps = 5
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Show Value</h2>
+
+<pre>
+Column {
+
+    Text("Value: $value")
+
+    Slider(
+        value = value,
+        onValueChange = { value = it }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Price Filter)</h2>
+
+<pre>
+@Composable
+fun PriceFilter() {
+
+    var price by remember { mutableStateOf(0f) }
+
+    Column(
+        modifier = Modifier.padding(16.dp)
+    ) {
+
+        Text("Price: ₹${price.toInt()}")
+
+        Slider(
+            value = price,
+            onValueChange = { price = it },
+            valueRange = 0f..5000f
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Slider = range input</li>
+<li>valueRange ব্যবহার করো real use-case এ</li>
+<li>steps দিয়ে discrete value বানাও</li>
+<li>Text দিয়ে value show করলে UX better হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

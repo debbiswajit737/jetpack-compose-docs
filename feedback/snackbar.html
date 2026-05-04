@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Snackbar() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📢 Snackbar() Component</h1>
+
+<p>Snackbar ব্যবহার করা হয় user-কে temporary message দেখানোর জন্য (bottom-এ)</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>SnackbarHost → snackbar দেখায়</li>
+<li>SnackbarHostState → control করে</li>
+<li>showSnackbar() → message show</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+val snackbarHostState = remember { SnackbarHostState() }
+val scope = rememberCoroutineScope()
+
+Button(onClick = {
+    scope.launch {
+        snackbarHostState.showSnackbar("Saved")
+    }
+}) {
+    Text("Show Snackbar")
+}
+</pre>
+
+---
+
+<h2>📘 Scaffold Example (Best Practice)</h2>
+
+<pre>
+@Composable
+fun SnackbarScreen() {
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    Scaffold(
+
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        }
+
+    ) {
+
+        Button(onClick = {
+            scope.launch {
+                snackbarHostState.showSnackbar("Hello Snackbar")
+            }
+        }) {
+            Text("Click Me")
+        }
+    }
+}
+</pre>
+
+---
+
+<h2>🧩 showSnackbar() Details</h2>
+
+<pre>
+snackbarHostState.showSnackbar(
+    message = "Saved",
+    actionLabel = "Undo"
+)
+</pre>
+
+👉 Parameters:
+<ul>
+<li>message → text</li>
+<li>actionLabel → optional button</li>
+</ul>
+
+---
+
+<hr>
+
+<h2>🎯 Snackbar with Action</h2>
+
+<pre>
+scope.launch {
+    val result = snackbarHostState.showSnackbar(
+        message = "Deleted",
+        actionLabel = "Undo"
+    )
+
+    if (result == SnackbarResult.ActionPerformed) {
+        println("Undo Clicked")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Custom Snackbar</h2>
+
+<pre>
+Snackbar(
+    action = {
+        TextButton(onClick = {}) {
+            Text("Retry")
+        }
+    }
+) {
+    Text("No Internet")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example</h2>
+
+<pre>
+@Composable
+fun SaveButton() {
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        }
+    ) {
+
+        Button(onClick = {
+            scope.launch {
+                snackbarHostState.showSnackbar("Saved Successfully")
+            }
+        }) {
+            Text("Save")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Snackbar = short message</li>
+<li>Scaffold এর ভিতরে use করো</li>
+<li>Coroutine ব্যবহার করতে হয়</li>
+<li>Action button দিলে UX better হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

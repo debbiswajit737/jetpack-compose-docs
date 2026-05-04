@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>BottomSheet() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📦 ModalBottomSheet()</h1>
+
+<p>BottomSheet ব্যবহার করা হয় নিচ থেকে slide হয়ে UI দেখানোর জন্য (filter, menu, actions)</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>ModalBottomSheet → popup sheet</li>
+<li>SheetState → control show/hide</li>
+<li>Coroutine দিয়ে open/close করা হয়</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+val sheetState = rememberModalBottomSheetState()
+val scope = rememberCoroutineScope()
+
+if (showSheet) {
+
+    ModalBottomSheet(
+        onDismissRequest = { showSheet = false },
+        sheetState = sheetState
+    ) {
+
+        Text("Hello Bottom Sheet")
+    }
+}
+</pre>
+
+---
+
+<h2>📘 Function Signature</h2>
+
+<pre>
+@Composable
+fun ModalBottomSheet(
+    onDismissRequest: () -> Unit,
+    sheetState: SheetState,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- onDismiss -->
+<h3>1. onDismissRequest</h3>
+<p>👉 Sheet close control</p>
+
+<pre>
+onDismissRequest = { showSheet = false }
+</pre>
+
+---
+
+<!-- sheetState -->
+<h3>2. sheetState</h3>
+<p>👉 Open/close control</p>
+
+<pre>
+val sheetState = rememberModalBottomSheetState()
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.fillMaxWidth()
+</pre>
+
+---
+
+<!-- content -->
+<h3>4. content</h3>
+<p>👉 Sheet UI content</p>
+
+<pre>
+Column {
+    Text("Option 1")
+    Text("Option 2")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Show / Hide Example</h2>
+
+<pre>
+var showSheet by remember { mutableStateOf(false) }
+val scope = rememberCoroutineScope()
+
+Button(onClick = {
+    showSheet = true
+}) {
+    Text("Open Sheet")
+}
+</pre>
+
+---
+
+<h2>🎯 Hide Sheet</h2>
+
+<pre>
+scope.launch {
+    sheetState.hide()
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Options Menu)</h2>
+
+<pre>
+@Composable
+fun OptionsSheet() {
+
+    var show by remember { mutableStateOf(true) }
+    val sheetState = rememberModalBottomSheetState()
+
+    if (show) {
+
+        ModalBottomSheet(
+            onDismissRequest = { show = false },
+            sheetState = sheetState
+        ) {
+
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+
+                Text("Edit")
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text("Delete")
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text("Share")
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 BottomSheet vs Dialog</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>BottomSheet</th>
+<th>Dialog</th>
+</tr>
+
+<tr>
+<td>Style</td>
+<td>Slide from bottom</td>
+<td>Popup center</td>
+</tr>
+
+<tr>
+<td>UX</td>
+<td>Modern</td>
+<td>Traditional</td>
+</tr>
+
+<tr>
+<td>Use</td>
+<td>Menu / Filter</td>
+<td>Confirm / Alert</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>BottomSheet = modern UI</li>
+<li>Filter / action menu-এ use হয়</li>
+<li>State দিয়ে control করো</li>
+<li>Dialog এর alternative</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

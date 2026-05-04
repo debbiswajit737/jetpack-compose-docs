@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Retrofit API - Android</title>
+
+<link rel="stylesheet" href="../style2.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div id="menu"></div>
+
+<!-- ================= HEADER ================= -->
+<header>
+🌐 Retrofit API Call
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h1>🌐 Retrofit API Call</h1>
+
+<!-- ================= DESCRIPTION ================= -->
+<div class="card">
+
+<h2>📌 Retrofit কী?</h2>
+
+<p>
+Retrofit হলো Android-এ <b>REST API call করার জন্য সবচেয়ে popular library</b>।
+</p>
+
+<p>
+👉 সহজভাবে:
+</p>
+
+<ul>
+<li>API call করা সহজ করে</li>
+<li>JSON → Object convert করে</li>
+<li>Clean code maintain করে</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- ================= WHY ================= -->
+<h2>🔥 কেন Retrofit ব্যবহার করবো?</h2>
+
+<ul>
+<li>✔ Simple API call</li>
+<li>✔ Automatic JSON parsing</li>
+<li>✔ Coroutine support</li>
+<li>✔ MVVM friendly</li>
+</ul>
+
+---
+
+<!-- ================= DEPENDENCY ================= -->
+<h2>📦 Dependency</h2>
+
+<pre>
+implementation("com.squareup.retrofit2:retrofit:2.9.0")
+implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+</pre>
+
+---
+
+<!-- ================= BASE SETUP ================= -->
+<h2>⚙️ Retrofit Setup</h2>
+
+<h3>1. Retrofit Instance</h3>
+
+<pre>
+object RetrofitClient {
+
+    val api: ApiService by lazy {
+
+        Retrofit.Builder()
+            .baseUrl("https://api.example.com/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(ApiService::class.java)
+    }
+}
+</pre>
+
+---
+
+<h3>2. API Interface</h3>
+
+<pre>
+interface ApiService {
+
+    @GET("users")
+    suspend fun getUsers(): List<User>
+}
+</pre>
+
+---
+
+<h3>3. Data Model</h3>
+
+<pre>
+data class User(
+    val id: Int,
+    val name: String
+)
+</pre>
+
+---
+
+<!-- ================= MVVM FLOW ================= -->
+<h2>🏗️ MVVM Flow</h2>
+
+<pre>
+UI → ViewModel → Repository → Retrofit API
+</pre>
+
+---
+
+<h3>Repository</h3>
+
+<pre>
+class UserRepository {
+
+    suspend fun getUsers(): List<User> {
+        return RetrofitClient.api.getUsers()
+    }
+}
+</pre>
+
+---
+
+<h3>ViewModel</h3>
+
+<pre>
+class UserViewModel : ViewModel() {
+
+    val users = MutableStateFlow<List<User>>(emptyList())
+
+    fun loadUsers() {
+        viewModelScope.launch {
+            users.value = repo.getUsers()
+        }
+    }
+}
+</pre>
+
+---
+
+<h3>UI (Compose)</h3>
+
+<pre>
+val users = viewModel.users.collectAsState()
+
+LazyColumn {
+    items(users.value) {
+        Text(it.name)
+    }
+}
+</pre>
+
+---
+
+<!-- ================= ERROR HANDLING ================= -->
+<h2>⚠️ Error Handling</h2>
+
+<pre>
+try {
+    val data = api.getUsers()
+} catch (e: Exception) {
+    println("Error: ${e.message}")
+}
+</pre>
+
+<p>
+👉 Network error handle করা খুব important 🔥
+</p>
+
+---
+
+<!-- ================= BEST PRACTICE ================= -->
+<h2>🚀 Best Practice</h2>
+
+<ul>
+<li>Repository pattern use করো</li>
+<li>ViewModel-এ call করো</li>
+<li>UI clean রাখো</li>
+<li>Timeout / error handle করো</li>
+</ul>
+
+---
+
+<!-- ================= FINAL ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+Retrofit = API layer  
+MVVM = architecture  
+</p>
+
+<p>
+👉 Real app =  
+<b>Retrofit + MVVM + Hilt + StateFlow</b> 🔥
+</p>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script src="../script.js"></script>
+
+</body>
+</html>

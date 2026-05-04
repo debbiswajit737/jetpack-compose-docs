@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Icon() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>⭐ Icon() Component</h1>
+
+<p>Icon() ব্যবহার করা হয় vector icon (Material icons) show করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Icon(
+    imageVector = Icons.Default.Home,
+    contentDescription = "Home Icon"
+)
+</pre>
+
+<hr>
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun Icon(
+    imageVector: ImageVector,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalContentColor.current
+)
+</pre>
+
+<hr>
+
+<h2>🧩 Properties Details</h2>
+
+<!-- imageVector -->
+<h3>1. imageVector</h3>
+<p>👉 কোন icon use হবে</p>
+
+<pre>
+Icon(
+    imageVector = Icons.Default.Favorite,
+    contentDescription = ""
+)
+</pre>
+
+---
+
+<!-- contentDescription -->
+<h3>2. contentDescription</h3>
+<p>👉 Accessibility (screen reader)</p>
+
+<pre>
+Icon(
+    imageVector = Icons.Default.Home,
+    contentDescription = "Home Button"
+)
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+Icon(
+    imageVector = Icons.Default.Home,
+    contentDescription = "",
+    modifier = Modifier.size(30.dp)
+)
+</pre>
+
+---
+
+<!-- tint -->
+<h3>4. tint</h3>
+<p>👉 Icon color change</p>
+
+<pre>
+Icon(
+    imageVector = Icons.Default.Favorite,
+    contentDescription = "",
+    tint = Color.Red
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Common Icons List</h2>
+
+<pre>
+Icons.Default.Home
+Icons.Default.Favorite
+Icons.Default.Menu
+Icons.Default.Add
+Icons.Default.ArrowBack
+</pre>
+
+---
+
+<hr>
+
+<h2>🔘 Icon inside Button</h2>
+
+<pre>
+Button(onClick = {}) {
+    Icon(Icons.Default.Add, contentDescription = "")
+    Text("Add")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🌐 Custom Icon (Resource)</h2>
+
+<pre>
+Icon(
+    painter = painterResource(R.drawable.custom_icon),
+    contentDescription = ""
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example (Real UI)</h2>
+
+<pre>
+@Composable
+fun TopBarIcon() {
+    Icon(
+        imageVector = Icons.Default.Menu,
+        contentDescription = "Menu",
+        modifier = Modifier.size(28.dp),
+        tint = Color.Black
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Material icons use করলে dependency লাগবে</li>
+<li>tint দিয়ে color control করো</li>
+<li>Icon ছোট রাখো (24dp standard)</li>
+<li>Button + Icon combo খুব common</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

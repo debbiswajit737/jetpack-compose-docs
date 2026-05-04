@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>TopAppBar() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📱 TopAppBar() Component</h1>
+
+<p>TopAppBar() ব্যবহার করা হয় app-এর top header (toolbar) তৈরি করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+TopAppBar(
+    title = { Text("My App") }
+)
+</pre>
+
+---
+
+<h2>📘 Full Function Signature (Material3)</h2>
+
+<pre>
+@Composable
+fun TopAppBar(
+    title: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    navigationIcon: @Composable (() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+    colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors()
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- title -->
+<h3>1. title</h3>
+<p>👉 App title text</p>
+
+<pre>
+TopAppBar(
+    title = { Text("Home") }
+)
+</pre>
+
+---
+
+<!-- navigationIcon -->
+<h3>2. navigationIcon</h3>
+<p>👉 Left side icon (menu / back)</p>
+
+<pre>
+TopAppBar(
+    title = { Text("Home") },
+    navigationIcon = {
+        IconButton(onClick = {}) {
+            Icon(Icons.Default.Menu, "")
+        }
+    }
+)
+</pre>
+
+---
+
+<!-- actions -->
+<h3>3. actions</h3>
+<p>👉 Right side icons</p>
+
+<pre>
+TopAppBar(
+    title = { Text("Home") },
+    actions = {
+        IconButton(onClick = {}) {
+            Icon(Icons.Default.Search, "")
+        }
+    }
+)
+</pre>
+
+---
+
+<!-- colors -->
+<h3>4. colors</h3>
+<p>👉 Background & content color</p>
+
+<pre>
+TopAppBar(
+    title = { Text("Home") },
+    colors = TopAppBarDefaults.topAppBarColors(
+        containerColor = Color.Blue,
+        titleContentColor = Color.White
+    )
+)
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>5. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.fillMaxWidth()
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example</h2>
+
+<pre>
+@Composable
+fun MyTopBar() {
+
+    TopAppBar(
+        title = { Text("Compose App") },
+
+        navigationIcon = {
+            IconButton(onClick = {}) {
+                Icon(Icons.Default.Menu, "")
+            }
+        },
+
+        actions = {
+            IconButton(onClick = {}) {
+                Icon(Icons.Default.Search, "")
+            }
+
+            IconButton(onClick = {}) {
+                Icon(Icons.Default.MoreVert, "")
+            }
+        }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Back Button)</h2>
+
+<pre>
+@Composable
+fun DetailTopBar() {
+
+    TopAppBar(
+        title = { Text("Details") },
+
+        navigationIcon = {
+            IconButton(onClick = { /* back */ }) {
+                Icon(Icons.Default.ArrowBack, "")
+            }
+        }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 Types of AppBar</h2>
+
+<ul>
+<li>TopAppBar (normal)</li>
+<li>CenterAlignedTopAppBar</li>
+<li>LargeTopAppBar</li>
+<li>MediumTopAppBar</li>
+</ul>
+
+---
+
+<hr>
+
+<h2>🎯 CenterAligned Example</h2>
+
+<pre>
+CenterAlignedTopAppBar(
+    title = { Text("Center Title") }
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>TopAppBar = app header</li>
+<li>navigationIcon = left side</li>
+<li>actions = right side</li>
+<li>Scaffold এর ভিতরে use করা best</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

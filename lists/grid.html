@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Grid (LazyVerticalGrid) - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🧩 Grid Layout (LazyVerticalGrid)</h1>
+
+<p>Grid ব্যবহার করা হয় multiple column list দেখানোর জন্য (product grid, gallery)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+LazyVerticalGrid(
+    columns = GridCells.Fixed(2)
+) {
+    items(10) {
+        Text("Item $it")
+    }
+}
+</pre>
+
+👉 2 column grid তৈরি হবে
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun LazyVerticalGrid(
+    columns: GridCells,
+    modifier: Modifier = Modifier,
+    state: LazyGridState = rememberLazyGridState(),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    reverseLayout: Boolean = false,
+    verticalArrangement: Arrangement.Vertical,
+    horizontalArrangement: Arrangement.Horizontal,
+    userScrollEnabled: Boolean = true,
+    content: LazyGridScope.() -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- columns -->
+<h3>1. columns</h3>
+<p>👉 কত column হবে</p>
+
+<pre>
+columns = GridCells.Fixed(2)
+</pre>
+
+👉 Alternative:
+<pre>
+columns = GridCells.Adaptive(120.dp)
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>2. modifier</h3>
+<p>👉 Size control</p>
+
+<pre>
+modifier = Modifier.fillMaxSize()
+</pre>
+
+---
+
+<!-- contentPadding -->
+<h3>3. contentPadding</h3>
+<p>👉 Inner padding</p>
+
+<pre>
+contentPadding = PaddingValues(16.dp)
+</pre>
+
+---
+
+<!-- verticalArrangement -->
+<h3>4. verticalArrangement</h3>
+<p>👉 Row spacing</p>
+
+<pre>
+verticalArrangement = Arrangement.spacedBy(10.dp)
+</pre>
+
+---
+
+<!-- horizontalArrangement -->
+<h3>5. horizontalArrangement</h3>
+<p>👉 Column spacing</p>
+
+<pre>
+horizontalArrangement = Arrangement.spacedBy(10.dp)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 items() Example</h2>
+
+<pre>
+LazyVerticalGrid(
+    columns = GridCells.Fixed(2)
+) {
+    items(6) {
+        Text("Item $it")
+    }
+}
+</pre>
+
+---
+
+<h2>🎯 List from Data</h2>
+
+<pre>
+val list = listOf("A", "B", "C", "D")
+
+LazyVerticalGrid(
+    columns = GridCells.Fixed(2)
+) {
+    items(list) { item ->
+        Text(item)
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Product Grid)</h2>
+
+<pre>
+@Composable
+fun ProductGrid() {
+
+    val products = listOf("Shirt", "Shoes", "Watch", "Bag")
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+
+        items(products) { item ->
+
+            Card {
+
+                Column(
+                    modifier = Modifier.padding(10.dp)
+                ) {
+
+                    Image(
+                        painter = painterResource(R.drawable.product),
+                        contentDescription = ""
+                    )
+
+                    Text(item)
+
+                    Text("₹499", color = Color.Green)
+                }
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 LazyHorizontalGrid Example</h2>
+
+<pre>
+LazyHorizontalGrid(
+    rows = GridCells.Fixed(2)
+) {
+    items(10) {
+        Text("Item $it")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 Grid vs LazyColumn</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>Grid</th>
+<th>LazyColumn</th>
+</tr>
+
+<tr>
+<td>Layout</td>
+<td>Multiple column</td>
+<td>Single column</td>
+</tr>
+
+<tr>
+<td>Use Case</td>
+<td>Product / Gallery</td>
+<td>List / Feed</td>
+</tr>
+
+<tr>
+<td>UI Style</td>
+<td>Compact</td>
+<td>Linear</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Grid = ecommerce UI (very important)</li>
+<li>GridCells.Fixed vs Adaptive বুঝে ব্যবহার করো</li>
+<li>Spacing maintain করো clean UI এর জন্য</li>
+<li>Card + Grid combo = real app design</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

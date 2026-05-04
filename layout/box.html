@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Box() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🟦 Box() Layout</h1>
+
+<p>Box() ব্যবহার করা হয় UI elements একটার উপর আরেকটা (stack / overlay) সাজানোর জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Box {
+    Text("Bottom")
+    Text("Top")
+}
+</pre>
+
+<p>👉 এখানে "Top" text, "Bottom" এর উপর দেখাবে</p>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+inline fun Box(
+    modifier: Modifier = Modifier,
+    contentAlignment: Alignment = Alignment.TopStart,
+    propagateMinConstraints: Boolean = false,
+    content: @Composable BoxScope.() -> Unit,
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- modifier -->
+<h3>1. modifier</h3>
+<p>👉 Size, background, padding control</p>
+
+<pre>
+Box(
+    modifier = Modifier
+        .size(100.dp)
+        .background(Color.Gray)
+) {
+    Text("Box")
+}
+</pre>
+
+---
+
+<!-- contentAlignment -->
+<h3>2. contentAlignment</h3>
+<p>👉 Child UI কোথায় থাকবে</p>
+
+<pre>
+Box(
+    modifier = Modifier.size(150.dp),
+    contentAlignment = Alignment.Center
+) {
+    Text("Center")
+}
+</pre>
+
+👉 Common values:
+<ul>
+<li>TopStart</li>
+<li>TopCenter</li>
+<li>TopEnd</li>
+<li>Center</li>
+<li>BottomStart</li>
+<li>BottomEnd</li>
+</ul>
+
+---
+
+<!-- propagateMinConstraints -->
+<h3>3. propagateMinConstraints</h3>
+<p>👉 Advanced: child elements-এ constraints propagate করবে কিনা</p>
+
+<pre>
+Box(
+    propagateMinConstraints = true
+) {
+    Text("Advanced")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Overlay Example (Image + Text)</h2>
+
+<pre>
+Box {
+
+    Image(
+        painter = painterResource(R.drawable.banner),
+        contentDescription = ""
+    )
+
+    Text(
+        "Sale",
+        color = Color.White,
+        modifier = Modifier.align(Alignment.BottomStart)
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>📦 Box + Alignment Example</h2>
+
+<pre>
+Box(
+    modifier = Modifier.size(200.dp)
+) {
+
+    Text("Top Left", modifier = Modifier.align(Alignment.TopStart))
+
+    Text("Center", modifier = Modifier.align(Alignment.Center))
+
+    Text("Bottom Right", modifier = Modifier.align(Alignment.BottomEnd))
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Profile with Badge)</h2>
+
+<pre>
+@Composable
+fun ProfileWithBadge() {
+
+    Box {
+
+        Image(
+            painter = painterResource(R.drawable.profile),
+            contentDescription = "",
+            modifier = Modifier.size(100.dp)
+        )
+
+        Icon(
+            imageVector = Icons.Default.CheckCircle,
+            contentDescription = "",
+            tint = Color.Green,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .size(24.dp)
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 Box vs Column vs Row</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Layout</th>
+<th>Use Case</th>
+</tr>
+
+<tr>
+<td>Column</td>
+<td>Vertical layout</td>
+</tr>
+
+<tr>
+<td>Row</td>
+<td>Horizontal layout</td>
+</tr>
+
+<tr>
+<td>Box</td>
+<td>Overlay / Stack</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Box = overlay (stack UI)</li>
+<li>Modifier.align খুব important</li>
+<li>Image + Text overlay খুব common use</li>
+<li>Loader / Badge / Floating UI Box দিয়ে হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

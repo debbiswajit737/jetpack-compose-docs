@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>FloatingActionButton (FAB) - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>➕ FloatingActionButton (FAB)</h1>
+
+<p>FloatingActionButton ব্যবহার করা হয় primary action (Add / Create / Chat) এর জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+FloatingActionButton(
+    onClick = {}
+) {
+    Icon(Icons.Default.Add, "")
+}
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+@Composable
+fun FloatingActionButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    shape: Shape = FloatingActionButtonDefaults.shape,
+    containerColor: Color = FloatingActionButtonDefaults.containerColor,
+    contentColor: Color = contentColorFor(containerColor),
+    elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(),
+    content: @Composable () -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- onClick -->
+<h3>1. onClick</h3>
+<p>👉 Click action</p>
+
+<pre>
+onClick = { println("Clicked") }
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>2. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.padding(16.dp)
+</pre>
+
+---
+
+<!-- shape -->
+<h3>3. shape</h3>
+<p>👉 Shape change</p>
+
+<pre>
+shape = CircleShape
+</pre>
+
+---
+
+<!-- containerColor -->
+<h3>4. containerColor</h3>
+<p>👉 Background color</p>
+
+<pre>
+containerColor = Color.Blue
+</pre>
+
+---
+
+<!-- contentColor -->
+<h3>5. contentColor</h3>
+<p>👉 Icon color</p>
+
+<pre>
+contentColor = Color.White
+</pre>
+
+---
+
+<!-- elevation -->
+<h3>6. elevation</h3>
+<p>👉 Shadow effect</p>
+
+<pre>
+elevation = FloatingActionButtonDefaults.elevation(6.dp)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example</h2>
+
+<pre>
+@Composable
+fun MyFAB() {
+
+    FloatingActionButton(
+        onClick = { println("Add Clicked") },
+        containerColor = Color.Blue
+    ) {
+
+        Icon(
+            imageVector = Icons.Default.Add,
+            contentDescription = "Add",
+            tint = Color.White
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Extended FAB (Text + Icon)</h2>
+
+<pre>
+ExtendedFloatingActionButton(
+    onClick = {},
+    text = { Text("Add") },
+    icon = { Icon(Icons.Default.Add, "") }
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Scaffold Example (Best Practice)</h2>
+
+<pre>
+@Composable
+fun Screen() {
+
+    Scaffold(
+
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {}
+            ) {
+                Icon(Icons.Default.Add, "")
+            }
+        }
+
+    ) {
+        Text("Content")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>📍 FAB Position</h2>
+
+<pre>
+Scaffold(
+    floatingActionButtonPosition = FabPosition.End
+)
+</pre>
+
+👉 Positions:
+<ul>
+<li>End</li>
+<li>Center</li>
+</ul>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>FAB = primary action</li>
+<li>Always Scaffold-এর ভিতরে use করো</li>
+<li>Icon simple রাখো (Add, Edit)</li>
+<li>Too many FAB avoid করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

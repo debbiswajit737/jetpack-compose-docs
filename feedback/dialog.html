@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Dialog() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>💬 Dialog() / AlertDialog()</h1>
+
+<p>Dialog ব্যবহার করা হয় popup message বা confirmation দেখানোর জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>AlertDialog → ready-made dialog</li>
+<li>Dialog → custom UI dialog</li>
+<li>State দিয়ে show/hide control করা হয়</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+var showDialog by remember { mutableStateOf(true) }
+
+if (showDialog) {
+    AlertDialog(
+        onDismissRequest = { showDialog = false },
+        confirmButton = {
+            TextButton(onClick = { showDialog = false }) {
+                Text("OK")
+            }
+        },
+        title = { Text("Title") },
+        text = { Text("Message") }
+    )
+}
+</pre>
+
+---
+
+<h2>📘 Full AlertDialog Signature</h2>
+
+<pre>
+@Composable
+fun AlertDialog(
+    onDismissRequest: () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    dismissButton: @Composable (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
+    text: @Composable (() -> Unit)? = null
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- onDismiss -->
+<h3>1. onDismissRequest</h3>
+<p>👉 Dialog close control</p>
+
+<pre>
+onDismissRequest = { showDialog = false }
+</pre>
+
+---
+
+<!-- confirm -->
+<h3>2. confirmButton</h3>
+<p>👉 Positive action</p>
+
+<pre>
+confirmButton = {
+    TextButton(onClick = {}) {
+        Text("OK")
+    }
+}
+</pre>
+
+---
+
+<!-- dismiss -->
+<h3>3. dismissButton</h3>
+<p>👉 Cancel button</p>
+
+<pre>
+dismissButton = {
+    TextButton(onClick = {}) {
+        Text("Cancel")
+    }
+}
+</pre>
+
+---
+
+<!-- title -->
+<h3>4. title</h3>
+<p>👉 Dialog title</p>
+
+<pre>
+title = { Text("Delete") }
+</pre>
+
+---
+
+<!-- text -->
+<h3>5. text</h3>
+<p>👉 Message content</p>
+
+<pre>
+text = { Text("Are you sure?") }
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Confirmation Dialog</h2>
+
+<pre>
+AlertDialog(
+    onDismissRequest = {},
+    title = { Text("Delete Item") },
+    text = { Text("Are you sure you want to delete?") },
+    confirmButton = {
+        TextButton(onClick = {}) {
+            Text("Delete")
+        }
+    },
+    dismissButton = {
+        TextButton(onClick = {}) {
+            Text("Cancel")
+        }
+    }
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Custom Dialog</h2>
+
+<pre>
+Dialog(onDismissRequest = {}) {
+
+    Card(
+        modifier = Modifier.padding(16.dp)
+    ) {
+
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Text("Custom Dialog")
+
+            Button(onClick = {}) {
+                Text("Close")
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example</h2>
+
+<pre>
+@Composable
+fun LogoutDialog() {
+
+    var show by remember { mutableStateOf(true) }
+
+    if (show) {
+
+        AlertDialog(
+            onDismissRequest = { show = false },
+            title = { Text("Logout") },
+            text = { Text("Do you want to logout?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    show = false
+                }) {
+                    Text("Yes")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    show = false
+                }) {
+                    Text("No")
+                }
+            }
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Dialog = popup UI</li>
+<li>State দিয়ে control করো</li>
+<li>AlertDialog simple use-case</li>
+<li>Custom Dialog complex UI-এর জন্য</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

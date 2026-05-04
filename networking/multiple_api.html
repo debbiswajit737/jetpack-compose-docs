@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Multiple API + Cache - Android</title>
+
+<link rel="stylesheet" href="../style2.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div id="menu"></div>
+
+<!-- ================= HEADER ================= -->
+<header>
+🔥 Multiple API Call + Data Cache
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h1>🔥 Multiple API Call + Cache</h1>
+
+<!-- ================= DESCRIPTION ================= -->
+<div class="card">
+
+<h2>📌 Problem কী?</h2>
+
+<p>
+একাধিক API call করলে app slow হয়ে যায় এবং একই data বারবার load হয়।
+</p>
+
+<ul>
+<li>❌ API বারবার call হয়</li>
+<li>❌ Loading time বেশি হয়</li>
+<li>❌ Network waste হয়</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- ================= SOLUTION ================= -->
+<h2>✅ Solution</h2>
+
+<ul>
+<li>ViewModel-এ data store করা</li>
+<li>Repository-তে cache রাখা</li>
+<li>StateFlow দিয়ে UI update করা</li>
+</ul>
+
+---
+
+<!-- ================= FLOW ================= -->
+<h2>📘 Flow</h2>
+
+<pre>
+API → Repository (Cache)
+        ↓
+ViewModel (StateFlow)
+        ↓
+UI (Compose)
+</pre>
+
+---
+
+<!-- ================= REPOSITORY ================= -->
+<h2>📦 Repository (Cache Logic)</h2>
+
+<pre>
+class UserRepository {
+
+    private var cache: List<User>? = null
+
+    suspend fun getUsers(): List<User> {
+
+        // ✅ Cache check
+        if (cache != null) {
+            return cache!!
+        }
+
+        // 🔥 API call
+        val data = RetrofitClient.api.getUsers()
+
+        // ✅ Save cache
+        cache = data
+
+        return data
+    }
+}
+</pre>
+
+---
+
+<!-- ================= VIEWMODEL ================= -->
+<h2>🧠 ViewModel</h2>
+
+<pre>
+class UserViewModel : ViewModel() {
+
+    val users = MutableStateFlow<List<User>>(emptyList())
+
+    fun loadUsers() {
+
+        viewModelScope.launch {
+
+            val data = repo.getUsers()
+
+            users.value = data
+        }
+    }
+}
+</pre>
+
+---
+
+<!-- ================= UI ================= -->
+<h2>🎨 UI (Compose)</h2>
+
+<pre>
+val users = viewModel.users.collectAsState()
+
+LazyColumn {
+    items(users.value) {
+        Text(it.name)
+    }
+}
+</pre>
+
+---
+
+<!-- ================= MULTIPLE API ================= -->
+<h2>🔥 Multiple API Call</h2>
+
+<pre>
+viewModelScope.launch {
+
+    val users = async { api.getUsers() }
+    val posts = async { api.getPosts() }
+
+    val resultUsers = users.await()
+    val resultPosts = posts.await()
+}
+</pre>
+
+<p>
+👉 Parallel API call (fast performance)
+</p>
+
+---
+
+<!-- ================= CACHE TYPES ================= -->
+<h2>💾 Cache Types</h2>
+
+<ul>
+<li>Memory Cache (temporary)</li>
+<li>Room Database (offline)</li>
+<li>Disk Cache</li>
+</ul>
+
+---
+
+<!-- ================= REAL FLOW ================= -->
+<h2>🚀 Real App Flow</h2>
+
+<pre>
+First Time → API call → Save cache  
+Second Time → Cache data → No API call
+</pre>
+
+---
+
+<!-- ================= ERROR ================= -->
+<h2>⚠️ Error Handling</h2>
+
+<pre>
+try {
+    val data = repo.getUsers()
+} catch (e: Exception) {
+    println("Error: ${e.message}")
+}
+</pre>
+
+---
+
+<!-- ================= PRO TIPS ================= -->
+<h2>🚀 Pro Tips</h2>
+
+<ul>
+<li>Room DB use করো (offline support)</li>
+<li>Paging use করো (large data)</li>
+<li>Cache invalidate logic add করো</li>
+</ul>
+
+---
+
+<!-- ================= FINAL ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+Multiple API + Cache = Fast + Efficient App  
+</p>
+
+<p>
+👉 Real Android system =  
+<b>MVVM + Retrofit + Cache + StateFlow</b> 🔥
+</p>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script src="../script.js"></script>
+
+</body>
+</html>

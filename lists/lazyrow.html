@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>LazyRow() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>➡️ LazyRow() Component</h1>
+
+<p>LazyRow() ব্যবহার করা হয় horizontal scrollable list তৈরি করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+LazyRow {
+    items(10) {
+        Text("Item $it")
+    }
+}
+</pre>
+
+👉 Left → Right scroll হবে
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun LazyRow(
+    modifier: Modifier = Modifier,
+    state: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    reverseLayout: Boolean = false,
+    horizontalArrangement: Arrangement.Horizontal,
+    verticalAlignment: Alignment.Vertical,
+    flingBehavior: FlingBehavior,
+    userScrollEnabled: Boolean = true,
+    content: LazyListScope.() -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- modifier -->
+<h3>1. modifier</h3>
+<p>👉 Size control</p>
+
+<pre>
+LazyRow(
+    modifier = Modifier.fillMaxWidth()
+)
+</pre>
+
+---
+
+<!-- state -->
+<h3>2. state</h3>
+<p>👉 Scroll control</p>
+
+<pre>
+val state = rememberLazyListState()
+
+LazyRow(state = state) {
+    items(5) {
+        Text("Item")
+    }
+}
+</pre>
+
+---
+
+<!-- contentPadding -->
+<h3>3. contentPadding</h3>
+<p>👉 Inner padding</p>
+
+<pre>
+LazyRow(
+    contentPadding = PaddingValues(16.dp)
+)
+</pre>
+
+---
+
+<!-- reverseLayout -->
+<h3>4. reverseLayout</h3>
+<p>👉 Reverse scrolling</p>
+
+<pre>
+LazyRow(
+    reverseLayout = true
+)
+</pre>
+
+---
+
+<!-- horizontalArrangement -->
+<h3>5. horizontalArrangement</h3>
+<p>👉 Item spacing</p>
+
+<pre>
+LazyRow(
+    horizontalArrangement = Arrangement.spacedBy(10.dp)
+)
+</pre>
+
+---
+
+<!-- verticalAlignment -->
+<h3>6. verticalAlignment</h3>
+<p>👉 Alignment control</p>
+
+<pre>
+LazyRow(
+    verticalAlignment = Alignment.CenterVertically
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 items() Example</h2>
+
+<pre>
+LazyRow {
+    items(5) { index ->
+        Text("Item $index")
+    }
+}
+</pre>
+
+---
+
+<h2>🎯 List from Data</h2>
+
+<pre>
+val list = listOf("A", "B", "C")
+
+LazyRow {
+    items(list) { item ->
+        Text(item)
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Category List)</h2>
+
+<pre>
+@Composable
+fun CategoryList() {
+
+    val categories = listOf("Men", "Women", "Kids", "Shoes")
+
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+
+        items(categories) { item ->
+
+            Card {
+                Text(
+                    item,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Banner Slider Example</h2>
+
+<pre>
+@Composable
+fun BannerSlider() {
+
+    LazyRow {
+
+        items(5) {
+
+            Image(
+                painter = painterResource(R.drawable.banner),
+                contentDescription = "",
+                modifier = Modifier
+                    .padding(8.dp)
+                    .size(200.dp)
+            )
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 LazyRow vs LazyColumn</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>LazyRow</th>
+<th>LazyColumn</th>
+</tr>
+
+<tr>
+<td>Direction</td>
+<td>Horizontal</td>
+<td>Vertical</td>
+</tr>
+
+<tr>
+<td>Scroll</td>
+<td>Left → Right</td>
+<td>Top → Bottom</td>
+</tr>
+
+<tr>
+<td>Use Case</td>
+<td>Category / Slider</td>
+<td>List / Feed</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>LazyRow = horizontal RecyclerView</li>
+<li>Category list, banner slider-এ use হয়</li>
+<li>spacedBy use করলে clean UI হয়</li>
+<li>Card + LazyRow combo খুব common</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

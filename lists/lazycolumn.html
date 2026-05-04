@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>LazyColumn() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📜 LazyColumn() Component</h1>
+
+<p>LazyColumn() ব্যবহার করা হয় scrollable vertical list তৈরি করার জন্য (RecyclerView-এর মতো)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+LazyColumn {
+    items(10) {
+        Text("Item $it")
+    }
+}
+</pre>
+
+👉 List automatically scrollable হবে
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun LazyColumn(
+    modifier: Modifier = Modifier,
+    state: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    reverseLayout: Boolean = false,
+    verticalArrangement: Arrangement.Vertical,
+    horizontalAlignment: Alignment.Horizontal,
+    flingBehavior: FlingBehavior,
+    userScrollEnabled: Boolean = true,
+    content: LazyListScope.() -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- modifier -->
+<h3>1. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+LazyColumn(
+    modifier = Modifier.fillMaxSize()
+)
+</pre>
+
+---
+
+<!-- state -->
+<h3>2. state</h3>
+<p>👉 Scroll position control</p>
+
+<pre>
+val state = rememberLazyListState()
+
+LazyColumn(state = state) {
+    items(10) {
+        Text("Item")
+    }
+}
+</pre>
+
+---
+
+<!-- contentPadding -->
+<h3>3. contentPadding</h3>
+<p>👉 List এর ভিতরের padding</p>
+
+<pre>
+LazyColumn(
+    contentPadding = PaddingValues(16.dp)
+)
+</pre>
+
+---
+
+<!-- reverseLayout -->
+<h3>4. reverseLayout</h3>
+<p>👉 Bottom থেকে list শুরু</p>
+
+<pre>
+LazyColumn(
+    reverseLayout = true
+)
+</pre>
+
+---
+
+<!-- verticalArrangement -->
+<h3>5. verticalArrangement</h3>
+<p>👉 Item spacing</p>
+
+<pre>
+LazyColumn(
+    verticalArrangement = Arrangement.spacedBy(10.dp)
+)
+</pre>
+
+---
+
+<!-- horizontalAlignment -->
+<h3>6. horizontalAlignment</h3>
+<p>👉 Alignment control</p>
+
+<pre>
+LazyColumn(
+    horizontalAlignment = Alignment.CenterHorizontally
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 items() Function</h2>
+
+<pre>
+LazyColumn {
+    items(5) { index ->
+        Text("Item $index")
+    }
+}
+</pre>
+
+---
+
+<h2>🎯 List from Data</h2>
+
+<pre>
+val list = listOf("A", "B", "C")
+
+LazyColumn {
+    items(list) { item ->
+        Text(item)
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Product List)</h2>
+
+<pre>
+@Composable
+fun ProductList() {
+
+    val products = listOf("Shirt", "Shoes", "Watch")
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+
+        items(products) { item ->
+
+            Card {
+                Text(
+                    item,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 LazyColumn vs Column</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>Column</th>
+<th>LazyColumn</th>
+</tr>
+
+<tr>
+<td>Scroll</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Performance</td>
+<td>Low (large data)</td>
+<td>High</td>
+</tr>
+
+<tr>
+<td>Use Case</td>
+<td>Small UI</td>
+<td>Large list</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>RecyclerView → LazyColumn</li>
+<li>items() দিয়ে list বানাও</li>
+<li>Arrangement.spacedBy ব্যবহার করো</li>
+<li>Large data handle করতে perfect</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

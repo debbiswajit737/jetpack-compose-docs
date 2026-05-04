@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>IconButton() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🔘 IconButton() Component</h1>
+
+<p>IconButton() ব্যবহার করা হয় clickable icon তৈরি করার জন্য (যেমন: back button, menu, favorite)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+IconButton(onClick = {}) {
+    Icon(Icons.Default.Favorite, contentDescription = "Favorite")
+}
+</pre>
+
+<hr>
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun IconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable () -> Unit
+)
+</pre>
+
+<hr>
+
+<h2>🧩 Properties Details</h2>
+
+<!-- onClick -->
+<h3>1. onClick</h3>
+<p>👉 Button click হলে কি action হবে</p>
+
+<pre>
+IconButton(onClick = {
+    println("Clicked")
+}) {
+    Icon(Icons.Default.Add, "")
+}
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>2. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+IconButton(
+    onClick = {},
+    modifier = Modifier.size(50.dp)
+) {
+    Icon(Icons.Default.Menu, "")
+}
+</pre>
+
+---
+
+<!-- enabled -->
+<h3>3. enabled</h3>
+<p>👉 enable / disable control</p>
+
+<pre>
+IconButton(
+    onClick = {},
+    enabled = false
+) {
+    Icon(Icons.Default.Home, "")
+}
+</pre>
+
+---
+
+<!-- interactionSource -->
+<h3>4. interactionSource</h3>
+<p>👉 click/press state detect করতে</p>
+
+<pre>
+val interaction = remember { MutableInteractionSource() }
+
+IconButton(
+    onClick = {},
+    interactionSource = interaction
+) {
+    Icon(Icons.Default.Add, "")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Common Use Cases</h2>
+
+<ul>
+<li>AppBar menu button</li>
+<li>Back button</li>
+<li>Favorite / Like button</li>
+<li>Delete / Edit icon</li>
+</ul>
+
+---
+
+<hr>
+
+<h2>🔄 IconButton vs Button</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>Button</th>
+<th>IconButton</th>
+</tr>
+
+<tr>
+<td>Content</td>
+<td>Text + Icon</td>
+<td>Only Icon</td>
+</tr>
+
+<tr>
+<td>Size</td>
+<td>Big</td>
+<td>Small</td>
+</tr>
+
+<tr>
+<td>Use Case</td>
+<td>Form / Action</td>
+<td>Toolbar / Quick Action</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example (Real UI)</h2>
+
+<pre>
+@Composable
+fun FavoriteButton() {
+    IconButton(
+        onClick = { println("Favorite clicked") },
+        modifier = Modifier.size(48.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Default.Favorite,
+            contentDescription = "Favorite",
+            tint = Color.Red
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Icon size usually 24dp রাখো</li>
+<li>IconButton size 48dp recommended</li>
+<li>contentDescription accessibility-এর জন্য important</li>
+<li>Modifier দিয়ে clickable area control করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

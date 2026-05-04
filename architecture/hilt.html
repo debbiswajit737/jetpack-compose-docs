@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hilt - Dependency Injection</title>
+
+<link rel="stylesheet" href="../style2.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div id="menu"></div>
+
+<!-- ================= HEADER ================= -->
+<header>
+💉 Hilt (Dependency Injection)
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+<h1>💉 Hilt</h1>
+
+<!-- ================= DESCRIPTION ================= -->
+<div class="card">
+
+<h2>📌 Hilt কী?</h2>
+
+<p>
+Hilt হলো Google-এর একটি <b>Dependency Injection (DI) library</b> যা Android app-এ object automatically provide করে।
+</p>
+
+<p>
+👉 সহজভাবে:
+</p>
+
+<ul>
+<li>❌ নিজে object বানাতে হবে না</li>
+<li>✅ Hilt নিজেই object create করে দেয়</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- ================= WHY ================= -->
+<h2>🔥 কেন Hilt ব্যবহার করবো?</h2>
+
+<ul>
+<li>✔ Boilerplate code কমে যায়</li>
+<li>✔ Clean architecture maintain হয়</li>
+<li>✔ Testing easy হয়</li>
+<li>✔ MVVM-এর সাথে perfect fit</li>
+</ul>
+
+---
+
+<!-- ================= WITHOUT HILT ================= -->
+<h2>❌ Without Hilt</h2>
+
+<pre>
+val repo = UserRepository()
+val viewModel = UserViewModel(repo)
+</pre>
+
+<p>
+👉 সব manually create করতে হয়
+</p>
+
+---
+
+<!-- ================= WITH HILT ================= -->
+<h2>✅ With Hilt</h2>
+
+<pre>
+@HiltViewModel
+class UserViewModel @Inject constructor(
+    private val repo: UserRepository
+) : ViewModel()
+</pre>
+
+<p>
+👉 Hilt automatically repo inject করে
+</p>
+
+---
+
+<!-- ================= SETUP ================= -->
+<h2>⚙️ Setup (Step-by-step)</h2>
+
+<h3>1. Application Class</h3>
+
+<pre>
+@HiltAndroidApp
+class MyApp : Application()
+</pre>
+
+---
+
+<h3>2. Activity</h3>
+
+<pre>
+@AndroidEntryPoint
+class MainActivity : ComponentActivity()
+</pre>
+
+---
+
+<h3>3. ViewModel</h3>
+
+<pre>
+@HiltViewModel
+class MainViewModel @Inject constructor(
+    private val repo: UserRepository
+) : ViewModel()
+</pre>
+
+---
+
+<!-- ================= MODULE ================= -->
+<h2>📦 Module (Object Provide)</h2>
+
+<pre>
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+
+    @Provides
+    fun provideRepository(): UserRepository {
+        return UserRepository()
+    }
+}
+</pre>
+
+<p>
+👉 এখানে object create define করা হয়
+</p>
+
+---
+
+<!-- ================= FLOW ================= -->
+<h2>🔄 Hilt Flow</h2>
+
+<pre>
+Module → Provide Object
+        ↓
+Hilt inject করে
+        ↓
+ViewModel use করে
+</pre>
+
+---
+
+<!-- ================= REAL USE ================= -->
+<h2>🎯 Real Use Case</h2>
+
+<ul>
+<li>Repository inject করা</li>
+<li>Retrofit API inject করা</li>
+<li>Database inject করা</li>
+</ul>
+
+---
+
+<!-- ================= COMMON MISTAKES ================= -->
+<h2>⚠️ Common Mistakes</h2>
+
+<ul>
+<li>❌ @AndroidEntryPoint দিতে ভুলে যাওয়া</li>
+<li>❌ Module declare না করা</li>
+<li>❌ @Inject constructor miss করা</li>
+</ul>
+
+---
+
+<!-- ================= PRO TIPS ================= -->
+<h2>🚀 Pro Tips</h2>
+
+<ul>
+<li>SingletonComponent use করো</li>
+<li>API + DB Hilt দিয়ে inject করো</li>
+<li>MVVM + Hilt combo use করো</li>
+</ul>
+
+---
+
+<!-- ================= FINAL ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+Hilt = Automatic object management  
+</p>
+
+<p>
+👉 Real Android Architecture =  
+<b>MVVM + Hilt + Retrofit + Room</b> 🔥
+</p>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script src="../script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ConstraintLayout Advanced</title>
+
+<link rel="stylesheet" href="../style2.css">
+</head>
+
+<body>
+
+<div id="menu"></div>
+
+<header>
+🚀 ConstraintLayout Advanced Topics
+</header>
+
+<div class="content">
+
+<h1>🚀 Advanced Topics</h1>
+
+<div class="card">
+<p>
+এই section-এ আমরা ConstraintLayout-এর advanced features শিখবো যা real app development-এ খুব গুরুত্বপূর্ণ।
+</p>
+</div>
+
+<hr>
+
+<!-- ================= CONSTRAINTSET ================= -->
+<h2>🧠 ConstraintSet (Dynamic Layout)</h2>
+
+<p>
+ConstraintSet ব্যবহার করে runtime-এ layout change করা যায় (XML না বদলে)।
+</p>
+
+<pre>
+val constraintSet = ConstraintSet()
+
+constraintSet.clone(context, R.layout.layout1)
+
+constraintSet.connect(
+    R.id.view1,
+    ConstraintSet.TOP,
+    R.id.view2,
+    ConstraintSet.BOTTOM
+)
+
+constraintSet.applyTo(constraintLayout)
+</pre>
+
+<p>
+👉 Dynamic UI change (animation বা interaction-এর সময়)
+</p>
+
+---
+
+<!-- ================= MOTIONLAYOUT ================= -->
+<h2>🎬 MotionLayout (Animation System)</h2>
+
+<p>
+MotionLayout হলো ConstraintLayout + animation system  
+👉 UI movement, transition এবং gesture control করে
+</p>
+
+<pre>
+&lt;MotionLayout
+    app:layoutDescription="@xml/motion_scene"&gt;
+&lt;/MotionLayout&gt;
+</pre>
+
+<ul>
+<li>Start → End state animation</li>
+<li>Swipe gesture support</li>
+<li>Complex UI animation</li>
+</ul>
+
+---
+
+<!-- ================= GROUP ================= -->
+<h2>📦 Group (Multiple View Control)</h2>
+
+<pre>
+&lt;androidx.constraintlayout.widget.Group
+    app:constraint_referenced_ids="btn1,btn2"/&gt;
+</pre>
+
+<p>
+👉 একসাথে multiple view hide/show করা যায়
+</p>
+
+---
+
+<!-- ================= LAYER ================= -->
+<h2>🎯 Layer (Transform Group)</h2>
+
+<p>
+Layer দিয়ে multiple view একসাথে transform করা যায় (scale, rotation)
+</p>
+
+<pre>
+&lt;androidx.constraintlayout.widget.Layer
+    app:constraint_referenced_ids="view1,view2"/&gt;
+</pre>
+
+---
+
+<!-- ================= USE CASE ================= -->
+<h2>🔥 Real Use Case</h2>
+
+<ul>
+<li>👉 Button group hide/show</li>
+<li>👉 Animation screen transition</li>
+<li>👉 Dynamic layout change</li>
+<li>👉 Complex dashboard UI</li>
+</ul>
+
+---
+
+<!-- ================= FINAL ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+Basic ConstraintLayout → static UI  
+Advanced ConstraintLayout → dynamic + animated UI  
+</p>
+
+<p>
+👉 এই topics শিখলে তুমি Senior Android UI level-এ চলে যাবে 🔥
+</p>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

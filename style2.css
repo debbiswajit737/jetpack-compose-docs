@@ -1,0 +1,195 @@
+/* ================= FONT ================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    background: #0b1120;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+header {
+    position: fixed;
+    top: 0;
+    left: 260px;
+    right: 0;
+    height: 70px;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    font-size: 20px;
+    font-weight: 600;
+    border-bottom: 1px solid #1f2937;
+    z-index: 1000;
+}
+
+/* ================= SIDEBAR ================= */
+nav {
+    width: 260px;
+    height: 100vh;
+    background: #020617;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    border-right: 1px solid #1f2937;
+}
+
+/* Scrollbar */
+nav::-webkit-scrollbar {
+    width: 6px;
+}
+nav::-webkit-scrollbar-thumb {
+    background: #374151;
+}
+
+/* ================= MENU ================= */
+nav ul {
+    list-style: none;
+    padding: 80px 10px 20px;
+}
+
+/* Section title */
+nav > ul > li {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 18px;
+    padding-left: 10px;
+    text-transform: uppercase;
+}
+
+/* Links */
+nav ul li a {
+    display: block;
+    padding: 10px 14px;
+    margin: 4px 0;
+    text-decoration: none;
+    color: #9ca3af;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+/* Hover */
+nav ul li a:hover {
+    background: #1f2937;
+    color: #60a5fa;
+}
+
+/* Active */
+nav ul li a.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* Sub menu */
+nav ul li ul {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid #1f2937;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    margin-left: 260px;
+    padding: 100px 40px 40px;
+    flex: 1;
+}
+
+/* ================= CARD STYLE ================= */
+.content {
+    background: #0f172a;
+}
+
+/* ================= HEADINGS ================= */
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #3b82f6;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #60a5fa;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #93c5fd;
+}
+
+/* ================= TEXT ================= */
+p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #d1d5db;
+}
+
+/* ================= CODE ================= */
+pre {
+    background: #020617;
+    border: 1px solid #1f2937;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+    color: #22c55e;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    border: 1px solid #1f2937;
+    padding: 10px;
+}
+
+table th {
+    background: #111827;
+}
+
+/* ================= BUTTON ================= */
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    nav {
+        width: 200px;
+    }
+
+    header {
+        left: 200px;
+    }
+
+    .content {
+        margin-left: 200px;
+        padding: 90px 20px;
+    }
+}

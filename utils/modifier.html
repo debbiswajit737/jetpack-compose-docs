@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Modifier - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🎨 Modifier in Jetpack Compose</h1>
+
+<p>Modifier ব্যবহার করা হয় UI design, size, padding, click control করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>Modifier = chainable UI control</li>
+<li>Order matters (খুব important)</li>
+<li>Reusable modifier বানানো যায়</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+Text(
+    "Hello",
+    modifier = Modifier.padding(16.dp)
+)
+</pre>
+
+---
+
+<h2>🎯 Multiple Modifier Chain</h2>
+
+<pre>
+Modifier
+    .padding(16.dp)
+    .background(Color.Blue)
+    .size(100.dp)
+</pre>
+
+---
+
+<hr>
+
+<h2>🧩 Common Modifier List</h2>
+
+<ul>
+<li>padding()</li>
+<li>size()</li>
+<li>fillMaxWidth()</li>
+<li>fillMaxSize()</li>
+<li>background()</li>
+<li>clickable()</li>
+<li>border()</li>
+<li>clip()</li>
+</ul>
+
+---
+
+<h2>🎯 padding()</h2>
+
+<pre>
+Modifier.padding(16.dp)
+</pre>
+
+---
+
+<h2>🎯 size()</h2>
+
+<pre>
+Modifier.size(100.dp)
+</pre>
+
+---
+
+<h2>🎯 fillMaxWidth()</h2>
+
+<pre>
+Modifier.fillMaxWidth()
+</pre>
+
+---
+
+<h2>🎯 background()</h2>
+
+<pre>
+Modifier.background(Color.Gray)
+</pre>
+
+---
+
+<h2>🎯 clickable()</h2>
+
+<pre>
+Modifier.clickable {
+    println("Clicked")
+}
+</pre>
+
+---
+
+<h2>🎯 border()</h2>
+
+<pre>
+Modifier.border(1.dp, Color.Black)
+</pre>
+
+---
+
+<h2>🎯 clip()</h2>
+
+<pre>
+Modifier.clip(RoundedCornerShape(10.dp))
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Modifier Order (Very Important)</h2>
+
+<h3>Wrong:</h3>
+<pre>
+Modifier
+    .background(Color.Red)
+    .padding(16.dp)
+</pre>
+
+<h3>Right:</h3>
+<pre>
+Modifier
+    .padding(16.dp)
+    .background(Color.Red)
+</pre>
+
+👉 Output different হবে
+
+---
+
+<hr>
+
+<h2>🎯 Reusable Modifier</h2>
+
+<pre>
+val myModifier = Modifier
+    .padding(10.dp)
+    .background(Color.Gray)
+</pre>
+
+---
+
+<h2>🎯 Real UI Example</h2>
+
+<pre>
+@Composable
+fun CardUI() {
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .background(Color.LightGray)
+            .padding(16.dp)
+    ) {
+
+        Text("Title")
+
+        Button(
+            onClick = {},
+            modifier = Modifier.padding(top = 10.dp)
+        ) {
+            Text("Click")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Modifier order খুব important</li>
+<li>Chain clean রাখো</li>
+<li>Reusable modifier use করো</li>
+<li>UI performance improve হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Checkbox() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>☑️ Checkbox() Component</h1>
+
+<p>Checkbox() ব্যবহার করা হয় multiple option select করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+var checked by remember { mutableStateOf(false) }
+
+Checkbox(
+    checked = checked,
+    onCheckedChange = { checked = it }
+)
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+@Composable
+fun Checkbox(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: CheckboxColors = CheckboxDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- checked -->
+<h3>1. checked</h3>
+<p>👉 Checkbox checked কিনা</p>
+
+<pre>
+checked = true
+</pre>
+
+---
+
+<!-- onCheckedChange -->
+<h3>2. onCheckedChange</h3>
+<p>👉 State change handle</p>
+
+<pre>
+onCheckedChange = { checked = it }
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.padding(10.dp)
+</pre>
+
+---
+
+<!-- enabled -->
+<h3>4. enabled</h3>
+<p>👉 Enable / disable control</p>
+
+<pre>
+enabled = false
+</pre>
+
+---
+
+<!-- colors -->
+<h3>5. colors</h3>
+<p>👉 Checkbox color change</p>
+
+<pre>
+Checkbox(
+    checked = checked,
+    onCheckedChange = {},
+    colors = CheckboxDefaults.colors(
+        checkedColor = Color.Green
+    )
+)
+</pre>
+
+---
+
+<!-- interactionSource -->
+<h3>6. interactionSource</h3>
+<p>👉 Click interaction track করতে</p>
+
+<pre>
+val interaction = remember { MutableInteractionSource() }
+
+Checkbox(
+    checked = checked,
+    onCheckedChange = {},
+    interactionSource = interaction
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Checkbox with Text</h2>
+
+<pre>
+Row {
+
+    Checkbox(
+        checked = checked,
+        onCheckedChange = { checked = it }
+    )
+
+    Text("I agree to terms")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Multiple Checkbox Example</h2>
+
+<pre>
+val options = listOf("Option 1", "Option 2", "Option 3")
+val selected = remember { mutableStateListOf<String>() }
+
+Column {
+
+    options.forEach { item ->
+
+        Row {
+
+            Checkbox(
+                checked = selected.contains(item),
+                onCheckedChange = {
+                    if (it) selected.add(item)
+                    else selected.remove(item)
+                }
+            )
+
+            Text(item)
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Form)</h2>
+
+<pre>
+@Composable
+fun TermsCheckbox() {
+
+    var checked by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier.padding(16.dp)
+    ) {
+
+        Checkbox(
+            checked = checked,
+            onCheckedChange = { checked = it }
+        )
+
+        Text("I accept terms & conditions")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Checkbox = multiple select</li>
+<li>State manage করতে হবে (checked)</li>
+<li>Row + Text combine করলে better UI হয়</li>
+<li>Single select হলে RadioButton use করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

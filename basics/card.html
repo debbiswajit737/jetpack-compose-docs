@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Card() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🧾 Card() Component</h1>
+
+<p>Card() ব্যবহার করা হয় container UI বানানোর জন্য (product card, profile card, list item)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Card {
+    Text("Hello Card")
+}
+</pre>
+
+<hr>
+
+<h2>📘 Full Function Signature (Material3)</h2>
+
+<pre>
+@Composable
+fun Card(
+    modifier: Modifier = Modifier,
+    shape: Shape = CardDefaults.shape,
+    colors: CardColors = CardDefaults.cardColors(),
+    elevation: CardElevation = CardDefaults.cardElevation(),
+    border: BorderStroke? = null,
+    content: @Composable () -> Unit
+)
+</pre>
+
+<hr>
+
+<h2>🧩 Properties Details</h2>
+
+<!-- modifier -->
+<h3>1. modifier</h3>
+<p>👉 Size, padding, click control</p>
+
+<pre>
+Card(
+    modifier = Modifier.padding(16.dp)
+) {
+    Text("Card")
+}
+</pre>
+
+---
+
+<!-- shape -->
+<h3>2. shape</h3>
+<p>👉 Card shape (rounded corner)</p>
+
+<pre>
+Card(
+    shape = RoundedCornerShape(12.dp)
+) {
+    Text("Rounded Card")
+}
+</pre>
+
+---
+
+<!-- colors -->
+<h3>3. colors</h3>
+<p>👉 Background color change</p>
+
+<pre>
+Card(
+    colors = CardDefaults.cardColors(
+        containerColor = Color.LightGray
+    )
+) {
+    Text("Colored Card")
+}
+</pre>
+
+---
+
+<!-- elevation -->
+<h3>4. elevation</h3>
+<p>👉 Shadow effect</p>
+
+<pre>
+Card(
+    elevation = CardDefaults.cardElevation(8.dp)
+) {
+    Text("Shadow Card")
+}
+</pre>
+
+---
+
+<!-- border -->
+<h3>5. border</h3>
+<p>👉 Border add করা</p>
+
+<pre>
+Card(
+    border = BorderStroke(1.dp, Color.Black)
+) {
+    Text("Border Card")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔘 Clickable Card</h2>
+
+<pre>
+Card(
+    modifier = Modifier.clickable {
+        println("Card Clicked")
+    }
+) {
+    Text("Click Me")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Product Card Example</h2>
+
+<pre>
+@Composable
+fun ProductCard() {
+    Card(
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp)
+    ) {
+
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Image(
+                painter = painterResource(R.drawable.product),
+                contentDescription = ""
+            )
+
+            Text("Product Name", fontWeight = FontWeight.Bold)
+
+            Text("₹499", color = Color.Green)
+
+            Button(onClick = {}) {
+                Text("Buy Now")
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Profile Card Example</h2>
+
+<pre>
+@Composable
+fun ProfileCard() {
+    Card(
+        modifier = Modifier.padding(16.dp),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+
+        Row(
+            modifier = Modifier.padding(16.dp)
+        ) {
+
+            Image(
+                painter = painterResource(R.drawable.profile),
+                contentDescription = "",
+                modifier = Modifier.size(60.dp)
+            )
+
+            Column(
+                modifier = Modifier.padding(start = 10.dp)
+            ) {
+                Text("Biswajit Deb", fontWeight = FontWeight.Bold)
+                Text("Android Developer")
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Card + Column combo সবচেয়ে বেশি use হয়</li>
+<li>Modifier.clickable দিয়ে clickable করো</li>
+<li>Shape + elevation দিয়ে modern UI বানাও</li>
+<li>Padding maintain করো clean UI এর জন্য</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

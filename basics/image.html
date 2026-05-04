@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Image() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Main Content -->
+<div class="content">
+
+<h1>🖼️ Image() Component</h1>
+
+<p>Image() ব্যবহার করা হয় UI-তে image (drawable / url) show করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Image(
+    painter = painterResource(id = R.drawable.ic_launcher),
+    contentDescription = "App Icon"
+)
+</pre>
+
+<hr>
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+fun Image(
+    painter: Painter,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    alignment: Alignment = Alignment.Center,
+    contentScale: ContentScale = ContentScale.Fit,
+    alpha: Float = DefaultAlpha,
+    colorFilter: ColorFilter? = null
+)
+</pre>
+
+<hr>
+
+<h2>🧩 Properties Details</h2>
+
+<!-- painter -->
+<h3>1. painter</h3>
+<p>👉 কোন image load হবে</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = ""
+)
+</pre>
+
+---
+
+<!-- contentDescription -->
+<h3>2. contentDescription</h3>
+<p>👉 Accessibility (screen reader এর জন্য)</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "Profile Image"
+)
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding, shape control</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "",
+    modifier = Modifier.size(100.dp)
+)
+</pre>
+
+---
+
+<!-- alignment -->
+<h3>4. alignment</h3>
+<p>👉 Image alignment control</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "",
+    alignment = Alignment.Center
+)
+</pre>
+
+---
+
+<!-- contentScale -->
+<h3>5. contentScale</h3>
+<p>👉 Image scaling control</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "",
+    contentScale = ContentScale.Crop
+)
+</pre>
+
+---
+
+<!-- alpha -->
+<h3>6. alpha</h3>
+<p>👉 Transparency control (0f - 1f)</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "",
+    alpha = 0.5f
+)
+</pre>
+
+---
+
+<!-- colorFilter -->
+<h3>7. colorFilter</h3>
+<p>👉 Image color change করতে</p>
+
+<pre>
+Image(
+    painter = painterResource(R.drawable.image),
+    contentDescription = "",
+    colorFilter = ColorFilter.tint(Color.Red)
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🌐 Network Image Example</h2>
+
+<p>👉 URL থেকে image load করতে Coil use করা হয়</p>
+
+<pre>
+AsyncImage(
+    model = "https://example.com/image.jpg",
+    contentDescription = "Network Image"
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example (Real UI)</h2>
+
+<pre>
+@Composable
+fun ProfileImage() {
+    Image(
+        painter = painterResource(R.drawable.profile),
+        contentDescription = "Profile",
+        modifier = Modifier
+            .size(120.dp)
+            .clip(CircleShape),
+        contentScale = ContentScale.Crop
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>contentDescription empty রাখো যদি decorative image হয়</li>
+<li>contentScale খুব important (Crop vs Fit)</li>
+<li>Modifier দিয়ে size control করো</li>
+<li>Network image এর জন্য Coil use করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

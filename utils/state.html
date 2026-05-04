@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>State - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🧠 State in Jetpack Compose</h1>
+
+<p>State হলো data যা change হলে UI automatically update হয়</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>State change → UI recomposition</li>
+<li>remember → state store করে</li>
+<li>mutableStateOf → state তৈরি করে</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+var count by remember { mutableStateOf(0) }
+
+Button(onClick = { count++ }) {
+    Text("Count: $count")
+}
+</pre>
+
+👉 Button click করলে UI auto update হবে
+
+---
+
+<h2>📘 Without State (Wrong ❌)</h2>
+
+<pre>
+var count = 0
+
+Button(onClick = { count++ }) {
+    Text("Count: $count")
+}
+</pre>
+
+👉 UI update হবে না
+
+---
+
+<hr>
+
+<h2>🧩 remember</h2>
+
+<pre>
+remember { mutableStateOf(0) }
+</pre>
+
+👉 Recomposition-এর সময় value ধরে রাখে
+
+---
+
+<h2>🧩 mutableStateOf</h2>
+
+<pre>
+mutableStateOf("Hello")
+</pre>
+
+👉 State তৈরি করে
+
+---
+
+<hr>
+
+<h2>🎯 TextField Example</h2>
+
+<pre>
+var text by remember { mutableStateOf("") }
+
+TextField(
+    value = text,
+    onValueChange = { text = it }
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 State Hoisting (Important)</h2>
+
+<pre>
+@Composable
+fun Parent() {
+
+    var count by remember { mutableStateOf(0) }
+
+    Child(count, onClick = { count++ })
+}
+
+@Composable
+fun Child(count: Int, onClick: () -> Unit) {
+
+    Button(onClick = onClick) {
+        Text("Count: $count")
+    }
+}
+</pre>
+
+👉 State parent-এ রাখা best practice
+
+---
+
+<hr>
+
+<h2>🎯 derivedStateOf</h2>
+
+<pre>
+val isEven by derivedStateOf {
+    count % 2 == 0
+}
+</pre>
+
+👉 Derived state তৈরি করা যায়
+
+---
+
+<hr>
+
+<h2>🎯 LaunchedEffect</h2>
+
+<pre>
+LaunchedEffect(Unit) {
+    println("Run once")
+}
+</pre>
+
+👉 Side effect handle করে
+
+---
+
+<hr>
+
+<h2>🎯 rememberSaveable</h2>
+
+<pre>
+var text by rememberSaveable { mutableStateOf("") }
+</pre>
+
+👉 Screen rotate হলেও data থাকবে
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example</h2>
+
+<pre>
+@Composable
+fun CounterUI() {
+
+    var count by remember { mutableStateOf(0) }
+
+    Column {
+
+        Text("Count: $count")
+
+        Button(onClick = { count++ }) {
+            Text("Increase")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>State ছাড়া Compose কাজ করে না</li>
+<li>State hoisting follow করো</li>
+<li>remember vs rememberSaveable বুঝো</li>
+<li>Unnecessary recomposition avoid করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

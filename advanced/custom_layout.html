@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Custom Layout - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🧱 Custom Layout (Layout())</h1>
+
+<p>Custom Layout ব্যবহার করা হয় নিজের layout logic তৈরি করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>Layout() → custom layout create</li>
+<li>Measure → child size calculate</li>
+<li>Place → position set করা</li>
+</ul>
+
+---
+
+<h2>📘 Basic Example</h2>
+
+<pre>
+Layout(
+    content = {
+        Text("A")
+        Text("B")
+    }
+) { measurables, constraints ->
+
+    val placeables = measurables.map {
+        it.measure(constraints)
+    }
+
+    layout(width = 300, height = 100) {
+
+        placeables.forEachIndexed { index, placeable ->
+            placeable.place(x = index * 100, y = 0)
+        }
+    }
+}
+</pre>
+
+---
+
+<h2>📘 Function Signature</h2>
+
+<pre>
+@Composable
+fun Layout(
+    content: @Composable () -> Unit,
+    measurePolicy: MeasurePolicy
+)
+</pre>
+
+---
+
+<h2>🧩 Core Steps</h2>
+
+<ol>
+<li>Measure → child size বের করা</li>
+<li>Layout → parent size define করা</li>
+<li>Place → child position set করা</li>
+</ol>
+
+---
+
+<h2>🎯 Vertical Custom Layout</h2>
+
+<pre>
+Layout(
+    content = {
+        Text("One")
+        Text("Two")
+        Text("Three")
+    }
+) { measurables, constraints ->
+
+    val placeables = measurables.map {
+        it.measure(constraints)
+    }
+
+    var yPos = 0
+
+    layout(
+        width = constraints.maxWidth,
+        height = constraints.maxHeight
+    ) {
+
+        placeables.forEach { placeable ->
+            placeable.place(0, yPos)
+            yPos += placeable.height
+        }
+    }
+}
+</pre>
+
+---
+
+<h2>🎯 Horizontal Custom Layout</h2>
+
+<pre>
+Layout(
+    content = {
+        Text("A")
+        Text("B")
+    }
+) { measurables, constraints ->
+
+    val placeables = measurables.map {
+        it.measure(constraints)
+    }
+
+    var xPos = 0
+
+    layout(
+        width = constraints.maxWidth,
+        height = constraints.maxHeight
+    ) {
+
+        placeables.forEach { placeable ->
+            placeable.place(xPos, 0)
+            xPos += placeable.width
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Custom Grid)</h2>
+
+<pre>
+@Composable
+fun SimpleGrid() {
+
+    Layout(
+        content = {
+            repeat(4) {
+                Box(
+                    modifier = Modifier
+                        .size(50.dp)
+                        .background(Color.Red)
+                )
+            }
+        }
+    ) { measurables, constraints ->
+
+        val placeables = measurables.map {
+            it.measure(constraints)
+        }
+
+        val itemSize = 100
+
+        layout(200, 200) {
+
+            placeables.forEachIndexed { index, placeable ->
+
+                val row = index / 2
+                val col = index % 2
+
+                placeable.place(
+                    x = col * itemSize,
+                    y = row * itemSize
+                )
+            }
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 SubcomposeLayout (Advanced)</h2>
+
+<pre>
+SubcomposeLayout { constraints ->
+
+    val placeables = subcompose("main") {
+        Text("Dynamic UI")
+    }.map {
+        it.measure(constraints)
+    }
+
+    layout(constraints.maxWidth, constraints.maxHeight) {
+
+        placeables.forEach {
+            it.place(0, 0)
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Custom layout = advanced topic</li>
+<li>Measure + Place concept clear করো</li>
+<li>Performance careful handle করো</li>
+<li>Complex UI-এর জন্য use করো</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

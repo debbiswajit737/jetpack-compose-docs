@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>BottomBar / NavigationBar - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📱 Bottom Navigation / BottomBar</h1>
+
+<p>BottomBar ব্যবহার করা হয় app-এর bottom navigation এর জন্য (Home, Search, Profile)</p>
+
+<hr>
+
+<h2>📌 Basic Example (NavigationBar)</h2>
+
+<pre>
+NavigationBar {
+
+    NavigationBarItem(
+        selected = true,
+        onClick = {},
+        icon = { Icon(Icons.Default.Home, "") },
+        label = { Text("Home") }
+    )
+}
+</pre>
+
+---
+
+<h2>📘 NavigationBarItem Signature</h2>
+
+<pre>
+NavigationBarItem(
+    selected: Boolean,
+    onClick: () -> Unit,
+    icon: @Composable () -> Unit,
+    label: @Composable (() -> Unit)? = null
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- selected -->
+<h3>1. selected</h3>
+<p>👉 কোন item active</p>
+
+<pre>
+selected = true
+</pre>
+
+---
+
+<!-- onClick -->
+<h3>2. onClick</h3>
+<p>👉 Click action</p>
+
+<pre>
+onClick = { /* navigate */ }
+</pre>
+
+---
+
+<!-- icon -->
+<h3>3. icon</h3>
+<p>👉 Icon show</p>
+
+<pre>
+icon = {
+    Icon(Icons.Default.Home, "")
+}
+</pre>
+
+---
+
+<!-- label -->
+<h3>4. label</h3>
+<p>👉 Text label</p>
+
+<pre>
+label = {
+    Text("Home")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Multiple Items Example</h2>
+
+<pre>
+NavigationBar {
+
+    NavigationBarItem(
+        selected = true,
+        onClick = {},
+        icon = { Icon(Icons.Default.Home, "") },
+        label = { Text("Home") }
+    )
+
+    NavigationBarItem(
+        selected = false,
+        onClick = {},
+        icon = { Icon(Icons.Default.Search, "") },
+        label = { Text("Search") }
+    )
+
+    NavigationBarItem(
+        selected = false,
+        onClick = {},
+        icon = { Icon(Icons.Default.Person, "") },
+        label = { Text("Profile") }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 State Example (Dynamic Selection)</h2>
+
+<pre>
+var selectedIndex by remember { mutableStateOf(0) }
+
+NavigationBar {
+
+    NavigationBarItem(
+        selected = selectedIndex == 0,
+        onClick = { selectedIndex = 0 },
+        icon = { Icon(Icons.Default.Home, "") },
+        label = { Text("Home") }
+    )
+
+    NavigationBarItem(
+        selected = selectedIndex == 1,
+        onClick = { selectedIndex = 1 },
+        icon = { Icon(Icons.Default.Search, "") },
+        label = { Text("Search") }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Scaffold Example (Best Practice)</h2>
+
+<pre>
+@Composable
+fun MainScreen() {
+
+    Scaffold(
+
+        bottomBar = {
+            NavigationBar {
+
+                NavigationBarItem(
+                    selected = true,
+                    onClick = {},
+                    icon = { Icon(Icons.Default.Home, "") },
+                    label = { Text("Home") }
+                )
+            }
+        }
+
+    ) {
+        Text("Screen Content")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 NavigationBar vs BottomAppBar</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>NavigationBar</th>
+<th>BottomAppBar</th>
+</tr>
+
+<tr>
+<td>Use</td>
+<td>Navigation</td>
+<td>Action bar</td>
+</tr>
+
+<tr>
+<td>Items</td>
+<td>Multiple tabs</td>
+<td>Icons / FAB</td>
+</tr>
+
+<tr>
+<td>Example</td>
+<td>Home, Search</td>
+<td>Add button</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>🎯 BottomAppBar Example</h2>
+
+<pre>
+BottomAppBar {
+
+    IconButton(onClick = {}) {
+        Icon(Icons.Default.Menu, "")
+    }
+
+    Spacer(modifier = Modifier.weight(1f))
+
+    IconButton(onClick = {}) {
+        Icon(Icons.Default.Settings, "")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>NavigationBar = bottom tabs</li>
+<li>State দিয়ে selected control করো</li>
+<li>Scaffold-এর ভিতরে use করো</li>
+<li>3–5 items best practice</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

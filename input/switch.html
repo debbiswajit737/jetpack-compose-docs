@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Switch() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🔁 Switch() Component</h1>
+
+<p>Switch() ব্যবহার করা হয় ON / OFF toggle করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+var checked by remember { mutableStateOf(false) }
+
+Switch(
+    checked = checked,
+    onCheckedChange = { checked = it }
+)
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+@Composable
+fun Switch(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: SwitchColors = SwitchDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- checked -->
+<h3>1. checked</h3>
+<p>👉 Switch ON / OFF state</p>
+
+<pre>
+checked = true
+</pre>
+
+---
+
+<!-- onCheckedChange -->
+<h3>2. onCheckedChange</h3>
+<p>👉 State change handle</p>
+
+<pre>
+onCheckedChange = { checked = it }
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.padding(10.dp)
+</pre>
+
+---
+
+<!-- enabled -->
+<h3>4. enabled</h3>
+<p>👉 Enable / disable control</p>
+
+<pre>
+enabled = false
+</pre>
+
+---
+
+<!-- colors -->
+<h3>5. colors</h3>
+<p>👉 Switch color change</p>
+
+<pre>
+Switch(
+    checked = checked,
+    onCheckedChange = {},
+    colors = SwitchDefaults.colors(
+        checkedThumbColor = Color.White,
+        checkedTrackColor = Color.Green
+    )
+)
+</pre>
+
+---
+
+<!-- interactionSource -->
+<h3>6. interactionSource</h3>
+<p>👉 Interaction track করতে</p>
+
+<pre>
+val interaction = remember { MutableInteractionSource() }
+
+Switch(
+    checked = checked,
+    onCheckedChange = {},
+    interactionSource = interaction
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Switch with Text</h2>
+
+<pre>
+Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+
+    Text("Enable Notification")
+
+    Spacer(modifier = Modifier.width(10.dp))
+
+    Switch(
+        checked = checked,
+        onCheckedChange = { checked = it }
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Settings Example</h2>
+
+<pre>
+@Composable
+fun SettingsItem() {
+
+    var enabled by remember { mutableStateOf(true) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+
+        Text("Dark Mode")
+
+        Switch(
+            checked = enabled,
+            onCheckedChange = { enabled = it }
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🔄 Switch vs Checkbox</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Feature</th>
+<th>Switch</th>
+<th>Checkbox</th>
+</tr>
+
+<tr>
+<td>Use</td>
+<td>Toggle ON/OFF</td>
+<td>Multiple select</td>
+</tr>
+
+<tr>
+<td>UI</td>
+<td>Slider style</td>
+<td>Square box</td>
+</tr>
+
+<tr>
+<td>Example</td>
+<td>Dark mode</td>
+<td>Terms accept</td>
+</tr>
+</table>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Switch = toggle UI</li>
+<li>Settings screen-এ বেশি use হয়</li>
+<li>State manage করা জরুরি</li>
+<li>Row + Text combine করলে clean UI হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

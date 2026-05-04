@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Text() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Jetpack Compose বাংলা Documentation</h1>
+</header>
+
+<!-- SAME MENU -->
+<nav>
+<ul>
+
+<li><a href="../index.html">Home</a></li>
+
+<li>Basic UI
+    <ul>
+        <li><a href="text.html">Text()</a></li>
+        <li><a href="button.html">Button()</a></li>
+        <li><a href="image.html">Image()</a></li>
+        <li><a href="icon.html">Icon()</a></li>
+        <li><a href="icon_button.html">IconButton()</a></li>
+        <li><a href="card.html">Card()</a></li>
+    </ul>
+</li>
+
+<li><a href="../layout/column.html">Layout</a></li>
+<li><a href="../lists/lazycolumn.html">List</a></li>
+<li><a href="../utils/modifier.html">Modifier</a></li>
+
+</ul>
+</nav>
+
+<section>
+
+<h2>📘 Text() Component</h2>
+
+<p>Text() ব্যবহার করে UI-তে লেখা দেখানো হয়</p>
+
+---
+
+<h3>🔹 Basic Example</h3>
+
+<pre>
+Text("Hello World")
+</pre>
+
+---
+
+<h3>🔹 Full Function</h3>
+
+<pre>
+fun Text(
+    text: String,
+    color: Color,
+    fontSize: TextUnit,
+    fontWeight: FontWeight?,
+    textAlign: TextAlign?,
+    maxLines: Int
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+---
+
+<h3>1. text</h3>
+<p>👉 কী text দেখাবে</p>
+
+<pre>
+Text("Hello Biswajit")
+</pre>
+
+---
+
+<h3>2. color</h3>
+<p>👉 Text এর color সেট করে</p>
+
+<pre>
+Text(
+ text = "Hello",
+ color = Color.Red
+)
+</pre>
+
+---
+
+<h3>3. fontSize</h3>
+<p>👉 Text size change করে</p>
+
+<pre>
+Text(
+ text = "Hello",
+ fontSize = 20.sp
+)
+</pre>
+
+---
+
+<h3>4. fontWeight</h3>
+<p>👉 Bold / Light control</p>
+
+<pre>
+Text(
+ text = "Hello",
+ fontWeight = FontWeight.Bold
+)
+</pre>
+
+---
+
+<h3>5. textAlign</h3>
+<p>👉 alignment control</p>
+
+<pre>
+Text(
+ text = "Hello",
+ textAlign = TextAlign.Center
+)
+</pre>
+
+---
+
+<h3>6. maxLines</h3>
+<p>👉 কয় line দেখাবে</p>
+
+<pre>
+Text(
+ text = "Long text...",
+ maxLines = 2
+)
+</pre>
+
+---
+
+<h2>🎯 Full Example</h2>
+
+<pre>
+Text(
+ text = "Compose Tutorial",
+ color = Color.Blue,
+ fontSize = 22.sp,
+ fontWeight = FontWeight.Bold,
+ textAlign = TextAlign.Center,
+ maxLines = 1
+)
+</pre>
+
+---
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Modifier use করলে UI আরো powerful হয়</li>
+<li>Style reuse করা যায়</li>
+<li>Performance ভালো রাখতে unnecessary recomposition avoid করো</li>
+</ul>
+
+</section>
+
+</body>
+</html>

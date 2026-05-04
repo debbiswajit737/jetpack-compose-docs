@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Column() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📦 Column() Layout</h1>
+
+<p>Column() ব্যবহার করা হয় UI elements vertical (উপর থেকে নিচে) সাজানোর জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Column {
+    Text("Item 1")
+    Text("Item 2")
+    Text("Item 3")
+}
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+inline fun Column(
+    modifier: Modifier = Modifier,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    content: @Composable ColumnScope.() -> Unit,
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- modifier -->
+<h3>1. modifier</h3>
+<p>👉 Size, padding, background control</p>
+
+<pre>
+Column(
+    modifier = Modifier.padding(16.dp)
+) {
+    Text("Hello")
+}
+</pre>
+
+---
+
+<!-- verticalArrangement -->
+<h3>2. verticalArrangement</h3>
+<p>👉 Vertical spacing control</p>
+
+<pre>
+Column(
+    verticalArrangement = Arrangement.SpaceBetween
+) {
+    Text("Top")
+    Text("Middle")
+    Text("Bottom")
+}
+</pre>
+
+👉 Common values:
+<ul>
+<li>Top</li>
+<li>Center</li>
+<li>Bottom</li>
+<li>SpaceBetween</li>
+<li>SpaceAround</li>
+<li>SpaceEvenly</li>
+</ul>
+
+---
+
+<!-- horizontalAlignment -->
+<h3>3. horizontalAlignment</h3>
+<p>👉 Horizontal alignment control</p>
+
+<pre>
+Column(
+    horizontalAlignment = Alignment.CenterHorizontally
+) {
+    Text("Centered")
+}
+</pre>
+
+👉 Values:
+<ul>
+<li>Start</li>
+<li>CenterHorizontally</li>
+<li>End</li>
+</ul>
+
+---
+
+<hr>
+
+<h2>🎯 Full Example</h2>
+
+<pre>
+@Composable
+fun ColumnExample() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text("Welcome")
+
+        Button(onClick = {}) {
+            Text("Login")
+        }
+
+        Text("Forgot Password?")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>📦 Column + Spacer Example</h2>
+
+<pre>
+Column {
+    Text("Top")
+
+    Spacer(modifier = Modifier.height(20.dp))
+
+    Text("Bottom")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Login Screen)</h2>
+
+<pre>
+@Composable
+fun LoginScreen() {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+
+        Text("Login", fontSize = 24.sp)
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        TextField(value = "", onValueChange = {})
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Button(onClick = {}) {
+            Text("Submit")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Column = Vertical layout (most used)</li>
+<li>Spacer দিয়ে gap তৈরি করো</li>
+<li>Arrangement + Alignment combine করলে perfect UI হয়</li>
+<li>Column ভিতরে Column use করা যায়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

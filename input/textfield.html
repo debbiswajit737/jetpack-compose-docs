@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>TextField() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>⌨️ TextField() Component</h1>
+
+<p>TextField() ব্যবহার করা হয় user input নেওয়ার জন্য (text, email, password)</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+var text by remember { mutableStateOf("") }
+
+TextField(
+    value = text,
+    onValueChange = { text = it }
+)
+</pre>
+
+---
+
+<h2>📘 Full Function Signature</h2>
+
+<pre>
+@Composable
+fun TextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    label: @Composable (() -> Unit)? = null,
+    placeholder: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    isError: Boolean = false,
+    singleLine: Boolean = false,
+    maxLines: Int = Int.MAX_VALUE,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+)
+</pre>
+
+---
+
+<h2>🧩 Properties Details</h2>
+
+<!-- value -->
+<h3>1. value</h3>
+<p>👉 TextField-এর current value</p>
+
+<pre>
+value = text
+</pre>
+
+---
+
+<!-- onValueChange -->
+<h3>2. onValueChange</h3>
+<p>👉 Input change হলে update হয়</p>
+
+<pre>
+onValueChange = { text = it }
+</pre>
+
+---
+
+<!-- modifier -->
+<h3>3. modifier</h3>
+<p>👉 Size, padding control</p>
+
+<pre>
+modifier = Modifier.fillMaxWidth()
+</pre>
+
+---
+
+<!-- label -->
+<h3>4. label</h3>
+<p>👉 Input label</p>
+
+<pre>
+TextField(
+    value = text,
+    onValueChange = {},
+    label = { Text("Email") }
+)
+</pre>
+
+---
+
+<!-- placeholder -->
+<h3>5. placeholder</h3>
+<p>👉 Hint text</p>
+
+<pre>
+placeholder = { Text("Enter email") }
+</pre>
+
+---
+
+<!-- leadingIcon -->
+<h3>6. leadingIcon</h3>
+<p>👉 Left side icon</p>
+
+<pre>
+leadingIcon = {
+    Icon(Icons.Default.Email, "")
+}
+</pre>
+
+---
+
+<!-- trailingIcon -->
+<h3>7. trailingIcon</h3>
+<p>👉 Right side icon</p>
+
+<pre>
+trailingIcon = {
+    Icon(Icons.Default.Visibility, "")
+}
+</pre>
+
+---
+
+<!-- isError -->
+<h3>8. isError</h3>
+<p>👉 Error state</p>
+
+<pre>
+isError = true
+</pre>
+
+---
+
+<!-- singleLine -->
+<h3>9. singleLine</h3>
+<p>👉 Single line input</p>
+
+<pre>
+singleLine = true
+</pre>
+
+---
+
+<!-- visualTransformation -->
+<h3>10. visualTransformation</h3>
+<p>👉 Password hide/show</p>
+
+<pre>
+visualTransformation = PasswordVisualTransformation()
+</pre>
+
+---
+
+<!-- keyboardOptions -->
+<h3>11. keyboardOptions</h3>
+<p>👉 Keyboard type</p>
+
+<pre>
+keyboardOptions = KeyboardOptions(
+    keyboardType = KeyboardType.Email
+)
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 OutlinedTextField</h2>
+
+<pre>
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it },
+    label = { Text("Email") }
+)
+</pre>
+
+👉 Border style input
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Login Form)</h2>
+
+<pre>
+@Composable
+fun LoginForm() {
+
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier.padding(16.dp)
+    ) {
+
+        TextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        TextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(onClick = {}) {
+            Text("Login")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>TextField = state based (value + onValueChange)</li>
+<li>Modifier.fillMaxWidth use করো</li>
+<li>Password এর জন্য visualTransformation use করো</li>
+<li>OutlinedTextField modern look দেয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

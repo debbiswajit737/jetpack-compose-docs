@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Canvas() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>🎨 Canvas() - Custom Drawing</h1>
+
+<p>Canvas() ব্যবহার করা হয় custom UI drawing করার জন্য (circle, line, chart)</p>
+
+<hr>
+
+<h2>📌 Basic Concept</h2>
+
+<ul>
+<li>Canvas = drawing area</li>
+<li>DrawScope = drawing functions</li>
+<li>drawCircle / drawRect / drawLine → shape draw</li>
+</ul>
+
+---
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Canvas(
+    modifier = Modifier.size(200.dp)
+) {
+    drawCircle(
+        color = Color.Red
+    )
+}
+</pre>
+
+👉 একটি circle draw হবে
+
+---
+
+<h2>📘 Function Signature</h2>
+
+<pre>
+@Composable
+fun Canvas(
+    modifier: Modifier,
+    onDraw: DrawScope.() -> Unit
+)
+</pre>
+
+---
+
+<h2>🧩 Drawing Functions</h2>
+
+<ul>
+<li>drawCircle()</li>
+<li>drawRect()</li>
+<li>drawLine()</li>
+<li>drawArc()</li>
+</ul>
+
+---
+
+<h2>🎯 drawRect Example</h2>
+
+<pre>
+Canvas(
+    modifier = Modifier.size(200.dp)
+) {
+    drawRect(
+        color = Color.Blue
+    )
+}
+</pre>
+
+---
+
+<h2>🎯 drawLine Example</h2>
+
+<pre>
+Canvas(
+    modifier = Modifier.size(200.dp)
+) {
+    drawLine(
+        color = Color.Black,
+        start = Offset(0f, 0f),
+        end = Offset(200f, 200f),
+        strokeWidth = 5f
+    )
+}
+</pre>
+
+---
+
+<h2>🎯 drawArc Example</h2>
+
+<pre>
+Canvas(
+    modifier = Modifier.size(200.dp)
+) {
+    drawArc(
+        color = Color.Green,
+        startAngle = 0f,
+        sweepAngle = 180f,
+        useCenter = true
+    )
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example (Progress Circle)</h2>
+
+<pre>
+@Composable
+fun ProgressCircle(progress: Float) {
+
+    Canvas(
+        modifier = Modifier.size(150.dp)
+    ) {
+
+        drawArc(
+            color = Color.Gray,
+            startAngle = 0f,
+            sweepAngle = 360f,
+            useCenter = false
+        )
+
+        drawArc(
+            color = Color.Blue,
+            startAngle = -90f,
+            sweepAngle = 360 * progress,
+            useCenter = false,
+            style = Stroke(width = 10f)
+        )
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Custom Chart Example</h2>
+
+<pre>
+Canvas(
+    modifier = Modifier.size(200.dp)
+) {
+
+    drawLine(Color.Red, Offset(0f, 100f), Offset(200f, 50f), 4f)
+    drawLine(Color.Blue, Offset(0f, 150f), Offset(200f, 100f), 4f)
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Canvas = custom UI</li>
+<li>DrawScope coordinate system বুঝো</li>
+<li>Performance maintain করো</li>
+<li>Animation + Canvas combine করলে advanced UI হয়</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>

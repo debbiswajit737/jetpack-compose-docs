@@ -1,0 +1,220 @@
+<div class="content">
+
+<h1>🚀 MotionLayout</h1>
+
+<!-- ================= DESCRIPTION CARD ================= -->
+<div class="card">
+
+<h2>🎬 MotionLayout কী?</h2>
+
+<p>
+MotionLayout হলো <b>ConstraintLayout-এর advanced version</b> যা Android UI-তে animation এবং transition control করার জন্য ব্যবহার করা হয়।
+</p>
+
+<p>
+সহজভাবে বললে 👉  
+<b>Static UI → ConstraintLayout</b>  
+<b>Animated UI → MotionLayout</b>
+</p>
+
+<ul>
+<li>✔ View এক জায়গা থেকে অন্য জায়গায় move করতে পারে</li>
+<li>✔ Click / Swipe দিয়ে animation control করা যায়</li>
+<li>✔ Complex UI animation XML দিয়েই করা যায়</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- ================= WHY ================= -->
+<h2>📌 কেন MotionLayout শিখবে?</h2>
+
+<ul>
+<li>👉 Modern app-এ animation mandatory</li>
+<li>👉 RecyclerView swipe / card animation</li>
+<li>👉 Smooth UI experience (UX improve)</li>
+<li>👉 Play Store level UI বানাতে লাগে</li>
+</ul>
+
+---
+
+<!-- ================= BASIC STRUCTURE ================= -->
+<h2>📘 Basic Structure</h2>
+
+<pre>
+&lt;androidx.constraintlayout.motion.widget.MotionLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    app:layoutDescription="@xml/motion_scene"&gt;
+
+&lt;/androidx.constraintlayout.motion.widget.MotionLayout&gt;
+</pre>
+
+<p>
+👉 এখানে <b>layoutDescription</b> দিয়ে animation file (MotionScene) connect করা হয়
+</p>
+
+---
+
+<!-- ================= MOTION SCENE ================= -->
+<h2>📂 MotionScene কী?</h2>
+
+<p>
+MotionScene হলো animation control করার XML file  
+👉 এখানে define করা হয়:
+</p>
+
+<ul>
+<li>Start state (শুরু অবস্থান)</li>
+<li>End state (শেষ অবস্থান)</li>
+<li>Transition (animation কিভাবে হবে)</li>
+</ul>
+
+---
+
+<h2>📘 MotionScene Example</h2>
+
+<pre>
+&lt;MotionScene&gt;
+
+    &lt;Transition
+        motion:constraintSetStart="@id/start"
+        motion:constraintSetEnd="@id/end"
+        motion:duration="500"&gt;
+
+        &lt;OnClick
+            motion:targetId="@id/box"
+            motion:clickAction="toggle"/&gt;
+
+    &lt;/Transition&gt;
+
+&lt;/MotionScene&gt;
+</pre>
+
+<p>
+👉 Click করলে start → end animation হবে
+</p>
+
+---
+
+<!-- ================= START END ================= -->
+<h2>🎯 Start vs End State</h2>
+
+<p>
+👉 MotionLayout সবসময় দুইটা state নিয়ে কাজ করে:
+</p>
+
+<ul>
+<li><b>Start</b> → animation শুরুর position</li>
+<li><b>End</b> → animation শেষের position</li>
+</ul>
+
+---
+
+<!-- ================= EXPLAIN EXAMPLE ================= -->
+<h2>🎯 Example বুঝি (Step-by-step)</h2>
+
+<pre>
+Start:
+Top + Start (উপরে বাম পাশে)
+
+End:
+Bottom + End (নিচে ডান পাশে)
+</pre>
+
+<p>
+👉 Animation এ box move করবে:
+<br>
+<b>Top-left → Bottom-right</b>
+</p>
+
+---
+
+<!-- ================= ONCLICK ================= -->
+<h2>🎯 OnClick Trigger</h2>
+
+<pre>
+&lt;OnClick
+    motion:targetId="@id/box"
+    motion:clickAction="toggle"/&gt;
+</pre>
+
+<p>
+👉 Box-এ click করলে animation toggle হবে  
+👉 Start → End → Start
+</p>
+
+---
+
+<!-- ================= SWIPE ================= -->
+<h2>🎯 Swipe Animation (Very Important)</h2>
+
+<pre>
+&lt;OnSwipe
+    motion:touchAnchorId="@id/box"
+    motion:dragDirection="dragUp"/&gt;
+</pre>
+
+<p>
+👉 Swipe করে animation control করা যায়  
+👉 User interaction = animation control 🔥
+</p>
+
+---
+
+<!-- ================= KEYFRAME ================= -->
+<h2>🎯 KeyFrame Animation</h2>
+
+<pre>
+&lt;KeyPosition
+    motion:framePosition="50"
+    motion:percentX="0.5"/&gt;
+</pre>
+
+<p>
+👉 Animation এর মাঝখানে (50%) control করা যায়  
+👉 Advanced animation এর জন্য use হয়
+</p>
+
+---
+
+<!-- ================= REAL USE ================= -->
+<h2>🚀 Real Life Use Case</h2>
+
+<ul>
+<li>📱 Bottom Sheet animation</li>
+<li>📱 Collapsing Toolbar</li>
+<li>📱 Tinder swipe card</li>
+<li>📱 Onboarding animation</li>
+</ul>
+
+---
+
+<!-- ================= TIPS ================= -->
+<h2>⚠️ Important Tips</h2>
+
+<ul>
+<li>MotionLayout = ConstraintLayout + animation</li>
+<li>Start & End state clear define করো</li>
+<li>Too many animation avoid করো</li>
+<li>Performance maintain করো</li>
+</ul>
+
+---
+
+<!-- ================= FINAL INSIGHT ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+ConstraintLayout → static layout  
+MotionLayout → animated layout  
+</p>
+
+<p>
+👉 Real Android UI mastery =  
+<b>ConstraintLayout + MotionLayout + Compose</b> 🔥
+</p>
+
+</div>

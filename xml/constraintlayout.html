@@ -1,0 +1,263 @@
+<div class="content">
+
+<h1>📐 ConstraintLayout</h1>
+
+<!-- ================= DESCRIPTION ================= -->
+<div class="card">
+
+<h2>🔷 ConstraintLayout কী?</h2>
+
+<p>
+ConstraintLayout হলো Android-এর একটি powerful XML layout system যেখানে প্রতিটি view-কে 
+<b>constraint (rule)</b> দিয়ে position করা হয়।
+</p>
+
+<p>
+সহজভাবে বললে 👉  
+<b>LinearLayout → line based (top to bottom)</b>  
+<b>ConstraintLayout → rule based (flexible positioning)</b>
+</p>
+
+<ul>
+<li>✔ Complex UI সহজে বানানো যায়</li>
+<li>✔ Nested layout কম লাগে</li>
+<li>✔ Performance ভালো</li>
+<li>✔ Professional Android UI-এর foundation</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- ================= BASIC ================= -->
+<h2>📌 Basic Structure</h2>
+
+<pre>
+&lt;androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;TextView
+        android:text="Hello"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/&gt;
+
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+</pre>
+
+<p>
+👉 এখানে TextView parent-এর top-left এ বসানো হয়েছে
+</p>
+
+---
+
+<!-- ================= CORE ================= -->
+<h2>🔥 Core Concept: Constraint</h2>
+
+<p>
+👉 প্রতিটি view-এর position define করতে constraint লাগে  
+👉 Minimum 2 direction constraint (horizontal + vertical)
+</p>
+
+<pre>
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+</pre>
+
+---
+
+<!-- ================= CENTER ================= -->
+<h2>🎯 Centering</h2>
+
+<pre>
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent"
+</pre>
+
+<p>
+👉 Left + Right constraint দিলে view automatically center হয়
+</p>
+
+---
+
+<!-- ================= MATCH ================= -->
+<h2>⚡ Match Constraints (0dp)</h2>
+
+<pre>
+android:layout_width="0dp"
+</pre>
+
+<p>
+👉 এটা খুব important 🔥  
+👉 available space পুরো fill করবে (weight-এর মতো কাজ করে)
+</p>
+
+---
+
+<!-- ================= BIAS ================= -->
+<h2>🎚️ Bias (Position Control)</h2>
+
+<pre>
+app:layout_constraintHorizontal_bias="0.3"
+</pre>
+
+<p>
+👉 0 = left  
+👉 1 = right  
+👉 0.5 = center  
+👉 Fine control এর জন্য use হয়
+</p>
+
+---
+
+<!-- ================= CHAINS ================= -->
+<h2>🔗 Chains (Multiple View Align)</h2>
+
+<pre>
+<Button
+    android:id="@+id/btn1"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toStartOf="@id/btn2"/>
+
+<Button
+    android:id="@+id/btn2"
+    app:layout_constraintStart_toEndOf="@id/btn1"
+    app:layout_constraintEnd_toEndOf="parent"/>
+</pre>
+
+<p>
+👉 btn1 এবং btn2 একসাথে align হবে  
+👉 Chain দিয়ে multiple view control করা যায়
+</p>
+
+---
+
+<!-- ================= GUIDELINE ================= -->
+<h2>📏 Guidelines</h2>
+
+<pre>
+&lt;androidx.constraintlayout.widget.Guideline
+    android:orientation="vertical"
+    app:layout_constraintGuide_percent="0.5"/&gt;
+</pre>
+
+<p>
+👉 Screen কে percentage অনুযায়ী divide করে  
+👉 Responsive UI বানাতে use হয়
+</p>
+
+---
+
+<!-- ================= BARRIER ================= -->
+<h2>🧱 Barrier</h2>
+
+<pre>
+&lt;androidx.constraintlayout.widget.Barrier
+    app:barrierDirection="end"
+    app:constraint_referenced_ids="txt1,txt2"/&gt;
+</pre>
+
+<p>
+👉 Multiple view এর boundary অনুযায়ী position set করে  
+👉 Dynamic layout এর জন্য useful
+</p>
+
+---
+
+<!-- ================= RATIO ================= -->
+<h2>📐 Dimension Ratio</h2>
+
+<pre>
+app:layout_constraintDimensionRatio="16:9"
+</pre>
+
+<p>
+👉 Image / video UI এর জন্য use হয়  
+👉 width-height ratio maintain করে
+</p>
+
+---
+
+<!-- ================= REAL EXAMPLE ================= -->
+<h2>🎯 Real Example (Login UI)</h2>
+
+<pre>
+&lt;androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;EditText
+        android:id="@+id/email"
+        android:hint="Email"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/&gt;
+
+    &lt;Button
+        android:text="Login"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+
+        app:layout_constraintTop_toBottomOf="@id/email"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/&gt;
+
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+</pre>
+
+---
+
+<h2>🧠 Example Explanation</h2>
+
+<ul>
+<li>👉 Email field full width (0dp)</li>
+<li>👉 Top-এ aligned</li>
+<li>👉 Button নিচে positioned</li>
+<li>👉 Center aligned horizontally</li>
+</ul>
+
+---
+
+<!-- ================= MISTAKES ================= -->
+<h2>⚠️ Common Mistakes</h2>
+
+<ul>
+<li>❌ Constraint না দেওয়া</li>
+<li>❌ wrap_content everywhere use করা</li>
+<li>❌ Nested layout বেশি করা</li>
+<li>❌ Over constraint</li>
+</ul>
+
+---
+
+<!-- ================= ADVANCED ================= -->
+<h2>🚀 Advanced Topics</h2>
+
+<ul>
+<li>ConstraintSet (dynamic layout)</li>
+<li>MotionLayout (animation)</li>
+<li>Group / Layer</li>
+</ul>
+
+---
+
+<!-- ================= FINAL ================= -->
+<h2>🧠 Final Insight</h2>
+
+<p>
+ConstraintLayout = static UI control  
+MotionLayout = animated UI control  
+</p>
+
+<p>
+👉 Real Android developer =  
+<b>ConstraintLayout + MotionLayout + Compose</b> 🔥
+</p>
+
+</div>

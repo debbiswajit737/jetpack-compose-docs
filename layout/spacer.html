@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Spacer() - Jetpack Compose</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="menu"></div>
+
+<!-- Content -->
+<div class="content">
+
+<h1>📏 Spacer() Component</h1>
+
+<p>Spacer() ব্যবহার করা হয় UI elements এর মাঝে gap / space তৈরি করার জন্য</p>
+
+<hr>
+
+<h2>📌 Basic Example</h2>
+
+<pre>
+Column {
+    Text("Top")
+
+    Spacer(modifier = Modifier.height(20.dp))
+
+    Text("Bottom")
+}
+</pre>
+
+👉 এখানে দুইটা Text এর মাঝে gap তৈরি হয়েছে
+
+---
+
+<h2>📘 Function Signature</h2>
+
+<pre>
+@Composable
+fun Spacer(
+    modifier: Modifier
+)
+</pre>
+
+---
+
+<h2>🧩 Usage Details</h2>
+
+<!-- height -->
+<h3>1. height (Vertical gap)</h3>
+
+<pre>
+Spacer(
+    modifier = Modifier.height(16.dp)
+)
+</pre>
+
+👉 Column-এ use হয়
+
+---
+
+<!-- width -->
+<h3>2. width (Horizontal gap)</h3>
+
+<pre>
+Spacer(
+    modifier = Modifier.width(16.dp)
+)
+</pre>
+
+👉 Row-এ use হয়
+
+---
+
+<hr>
+
+<h2>🎯 Column Example</h2>
+
+<pre>
+Column {
+
+    Text("Login")
+
+    Spacer(modifier = Modifier.height(20.dp))
+
+    Button(onClick = {}) {
+        Text("Submit")
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Row Example</h2>
+
+<pre>
+Row {
+
+    Icon(Icons.Default.Home, "")
+
+    Spacer(modifier = Modifier.width(10.dp))
+
+    Text("Home")
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>🎯 Flexible Space (Weight)</h2>
+
+<pre>
+Row(
+    modifier = Modifier.fillMaxWidth()
+) {
+
+    Text("Left")
+
+    Spacer(modifier = Modifier.weight(1f))
+
+    Text("Right")
+}
+</pre>
+
+👉 Spacer এখানে auto space fill করবে
+
+---
+
+<hr>
+
+<h2>🎯 Real UI Example</h2>
+
+<pre>
+@Composable
+fun LoginUI() {
+
+    Column(
+        modifier = Modifier.padding(20.dp)
+    ) {
+
+        Text("Email")
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        TextField(value = "", onValueChange = {})
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(onClick = {}) {
+            Text("Login")
+        }
+    }
+}
+</pre>
+
+---
+
+<hr>
+
+<h2>⚠️ Tips</h2>
+
+<ul>
+<li>Spacer = clean UI spacing</li>
+<li>height → Column</li>
+<li>width → Row</li>
+<li>weight → flexible space</li>
+<li>Hardcoded padding-এর থেকে Spacer better</li>
+</ul>
+
+</div>
+
+<!-- Script -->
+<script src="../script.js"></script>
+
+</body>
+</html>
